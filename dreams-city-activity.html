@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مدينة الأحلام</title><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#8fd3ff;font-family:"Geeza Pro","Segoe UI",Tahoma,sans-serif;color:#3b2a6b;user-select:none;-webkit-user-select:none}
+#city{position:fixed;inset:0;width:100%;height:100%;transition:filter 1.6s}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 46px) 12px calc(env(safe-area-inset-bottom) + 10px);overflow:auto;text-align:center}
+#hud{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:10px;right:10px;display:flex;gap:10px;align-items:center;z-index:9}
+#bar{flex:1;height:16px;background:#fff9;border-radius:9px;overflow:hidden;border:2px solid #fff}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6fb5,#ffd24d,#5ed16a,#4db3ff);transition:width 1s}
+#snd{border:0;border-radius:20px;padding:6px 16px;font:700 15px inherit;background:#fff;color:#7a3dd0}
+.panel{background:#fffffff0;border-radius:30px;padding:18px;width:min(920px,100%);max-height:100%;overflow:auto;box-shadow:0 12px 40px #4b2a8a55;border:4px solid #fff}
+h1{font-size:clamp(28px,6vw,56px);color:#fff;text-shadow:0 4px 0 #7a3dd0,0 0 18px #7a3dd0}h2{font-size:clamp(22px,4vw,34px);color:#7a3dd0;margin-bottom:8px}h3{font-size:22px;color:#e0368a;margin:6px 0}p{font-size:clamp(18px,3vw,26px);line-height:1.8;margin:4px 0}
+.btn{border:0;border-radius:40px;padding:12px 26px;margin:6px;font:800 clamp(18px,3vw,24px) inherit;color:#fff;background:linear-gradient(#ff8fc0,#ff4f8b);box-shadow:0 5px 0 #b81e60;cursor:pointer}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b81e60}
+.b2{background:linear-gradient(#9b7bff,#6a3dd8);box-shadow:0 5px 0 #43229a}.b3{background:linear-gradient(#34d3b6,#119c85);box-shadow:0 5px 0 #0a6a5a}.b4{background:linear-gradient(#ffc93c,#f29a00);box-shadow:0 5px 0 #a86100}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;line-height:1.25;font-weight:800}.fr b{border-bottom:3px solid currentColor;padding:0 8px}.fr i{font-style:normal;padding:0 8px}.mx{display:inline-flex;align-items:center}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:clamp(22px,4vw,34px);font-weight:800;margin:6px}
+.c1{color:#e0368a}.c2{color:#119c85}.c3{color:#f08a00}.c4{color:#6a3dd8}
+.st{animation:up .7s var(--d,0s) both}.vz{width:min(460px,92%);margin:6px auto;display:block}
+.cols{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.col{flex:1;min-width:250px;border-radius:22px;padding:12px}
+#try{display:none;background:#f3ecff;border-radius:20px;padding:10px;margin:8px 0}#try.on{display:block}#try button{border:0;border-radius:14px;padding:8px 14px;margin:4px;font:800 20px inherit;background:#fff;color:#6a3dd8;box-shadow:0 3px 0 #c9b6f5}
+.opt{display:block;width:100%;border:3px solid #cdb9ff;border-radius:18px;background:#fff;padding:10px;margin:7px 0;font:800 clamp(18px,3vw,26px) inherit;color:#3b2a6b}.opt.bad{background:#ffd6d6;border-color:#ff6b6b;opacity:.7}.opt.good{background:#cdf7d6;border-color:#2fbf5b}
+.pv{display:flex;gap:4px;margin:6px 0}.pv span{flex:1;border-radius:12px;padding:6px 2px;font-size:16px;font-weight:800;color:#fff}.pv span:nth-child(1){background:#6a3dd8}.pv span:nth-child(2){background:#e0368a}.pv span:nth-child(3){background:#119c85}.pv span:nth-child(4){background:#f08a00}
+.girl{filter:drop-shadow(0 6px 4px #0003);animation:bob 1.2s ease-in-out infinite}.girl:nth-child(even){animation-delay:.4s}
+.row{display:flex;justify-content:center;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.credit{margin-top:8px;font-size:clamp(18px,3vw,26px);font-weight:800;color:#fff;background:#7a3dd0cc;padding:6px 22px;border-radius:30px}
+.bl{position:absolute;bottom:-120px;width:46px;height:58px;border-radius:50% 50% 48% 48%;animation:rise var(--t,14s) linear infinite;left:var(--l)}.bl:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:40px;background:#fff9}
+.cf{position:absolute;top:-20px;width:10px;height:16px;animation:fall var(--t,5s) linear forwards}
+#fin,.sc{position:fixed;inset:0}.sc{display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 50px) 10px 18px;opacity:0}.sc.on{display:flex;animation:fade 1.2s forwards}
+.cap{font-size:clamp(28px,6.5vw,66px);font-weight:900;color:#fff;text-shadow:0 4px 0 #7a3dd0,0 0 20px #7a3dd0,0 0 6px #7a3dd0;line-height:1.5;transform:scale(calc(1 + var(--b,0)*.06));max-width:96%}
+.big{font-size:clamp(26px,6vw,60px);font-weight:900;color:#d6246e;text-shadow:0 3px 0 #fff,0 0 14px #fff;line-height:1.5;max-width:96%}.msg{font-size:clamp(16px,2.7vw,26px);font-weight:800;color:#4b2a8a;background:#ffffffd9;border-radius:22px;padding:10px 16px;max-width:94%;line-height:1.8}
+.pop{animation:pop .6s both}.float{position:absolute;font-weight:900;font-size:34px;color:#fff;text-shadow:0 2px 6px #7a3dd0;animation:rise 9s linear infinite}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(-10px)}}@keyframes rise{to{transform:translateY(-130vh) rotate(8deg)}}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@keyframes fade{to{opacity:1}}@keyframes pan{from{transform:scale(1.25) translateX(-4%)}to{transform:scale(1.02) translateX(3%)}}@keyframes sw{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}@keyframes tw{50%{opacity:.3;transform:scale(.7)}}
+.pan{animation:pan 18s ease-in-out infinite alternate}.lit{animation:pop .6s both}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<svg id="city" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice"></svg>
+<div id="fx"></div><div id="screen"></div>
+<div id="hud"><div id="bar"><i></i></div><button id="snd">الصوت</button></div>
+<audio id="song" src="naween.mp3" preload="auto" playsinline></audio>
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),gcd=(a,b)=>b?gcd(b,a%b):a,rnd=n=>Math.floor(Math.random()*n),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const ab=e=>{const w=document.createTreeWalker(e,4);let n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])};
+const show=h=>{const s=$('#screen');s.innerHTML=h;ab(s);s.scrollTop=0};
+const F=(n,d)=>`<span class="fr"><b>${n}</b><i>${d}</i></span>`,M=(w,n,d)=>`<span class="mx">${w}${F(n,d)}</span>`,dec=(n,d)=>+(n/d).toFixed(3);
+/* sound */
+let AC,mute=0,fin=0;const tone=(a,t=.12,ty='sine')=>{if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();a.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+i*t;g.gain.setValueAtTime(.15,s);g.gain.exponentialRampToValueAtTime(.001,s+t*1.6);o.start(s);o.stop(s+t*1.7)})}catch(e){}};
+const ok=()=>tone([660,880,1100]),no=()=>tone([300,220],.15,'triangle'),starFx=()=>tone([1200,1500],.08),openFx=()=>tone([523,659,784,1046],.13);
+$('#snd').onclick=()=>{const a=$('#song');if(fin){if(a.paused){a.play();$('#snd').textContent='إيقاف'}else{a.pause();$('#snd').textContent='استئناف'}}else{mute=!mute;$('#snd').textContent=mute?'تشغيل الصوت':'الصوت'}};
+/* city */
+let P=0;
+function buildCity(){let h='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3ff"/><stop offset="1" stop-color="#ffeab0"/></linearGradient></defs><rect width="1000" height="600" fill="url(#sk)"/>';
+['#ff5d5d','#ffb347','#ffe14d','#5ed16a','#4db3ff','#a77bff'].forEach((c,i)=>h+=`<path d="M${70+i*16} 470 A${430-i*16} ${330-i*14} 0 0 1 ${930-i*16} 470" stroke="${c}" stroke-width="16" fill="none" opacity=".75"/>`);
+h+='<ellipse cx="200" cy="520" rx="420" ry="90" fill="#7ddc6b"/><ellipse cx="800" cy="530" rx="430" ry="90" fill="#5fcf73"/>';
+[[40,90,200,'#ff7eb3',1],[150,80,280,'#ffd24d',0],[250,110,180,'#4db3ff',1],[380,70,330,'#a77bff',1],[460,100,230,'#34d3b6',0],[580,90,300,'#ff9a5c',1],[690,110,190,'#ff6fb5',1],[810,80,260,'#7bd4ff',0],[900,90,210,'#ffc93c',1]].forEach(([x,w,hh,c,r])=>{const y=470-hh;h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" fill="${c}"/>`;if(r)h+=`<path d="M${x-6} ${y} L${x+w/2} ${y-50} L${x+w+6} ${y}Z" fill="#e0368a"/>`;else h+=`<circle cx="${x+w/2}" cy="${y}" r="${w/2}" fill="#fff" opacity=".85"/>`;for(let i=0;i<Math.floor(hh/50);i++)for(let j=0;j<2;j++)h+=`<rect class="w" data-t="${(Math.random()*.9).toFixed(2)}" x="${x+12+j*(w/2-4)}" y="${y+14+i*46}" width="${w/2-20}" height="28" rx="5"/>`});
+h+='<rect y="470" width="1000" height="130" fill="#5ec96a"/>';
+for(let i=0;i<30;i++)h+=`<g class="fl" data-t="${(Math.random()).toFixed(2)}"><circle cx="${20+i*33}" cy="${490+(i*37)%90}" r="9" fill="${['#ff5d8f','#ffd24d','#fff','#a77bff'][i%4]}"/><circle cx="${20+i*33}" cy="${490+(i*37)%90}" r="3.5" fill="#f08a00"/></g>`;
+$('#city').innerHTML=h;upCity()}
+function upCity(){const c=$('#city');c.style.filter=`saturate(${.05+.95*P}) brightness(${.62+.38*P})`;c.querySelectorAll('.w').forEach(w=>w.setAttribute('fill',P>+w.dataset.t?'#fff3a0':'#37466b'));c.querySelectorAll('.fl').forEach(f=>f.style.opacity=P>+f.dataset.t?1:0);$('#bar i').style.width=P*100+'%';document.querySelectorAll('.bl').forEach(b=>b.style.opacity=.3+.7*P)}
+const addP=x=>{P=Math.min(1,P+x);upCity()};
+function balloons(){let h='';['#ff5d8f','#ffd24d','#4db3ff','#a77bff','#5ed16a','#ff9a5c'].forEach((c,i)=>{for(let k=0;k<2;k++)h+=`<div class="bl" style="--l:${(i*17+k*9+5)%95}%;--t:${12+(i*3+k*5)%9}s;animation-delay:-${i*2+k*4}s;background:radial-gradient(circle at 30% 30%,#fff9,${c} 50%)"></div>`});$('#fx').innerHTML=h}
+const girl=(d,h,s=1,ex='')=>`<svg class="girl" viewBox="0 0 100 160" width="${90*s}"><ellipse cx="50" cy="52" rx="34" ry="38" fill="${h}"/><path d="M24 70 Q50 60 76 70 L90 152 H10Z" fill="${d}"/><circle cx="50" cy="54" r="26" fill="#f6c9a4"/><path d="M23 52 Q50 12 77 52 Q50 36 23 52Z" fill="${h}"/><circle cx="40" cy="56" r="3" fill="#333"/><circle cx="60" cy="56" r="3" fill="#333"/><path d="M42 66 Q50 73 58 66" stroke="#c44" stroke-width="3" fill="none"/><circle cx="34" cy="64" r="4" fill="#ff9ab0" opacity=".7"/><circle cx="66" cy="64" r="4" fill="#ff9ab0" opacity=".7"/><circle cx="50" cy="20" r="7" fill="#ff4f8b"/>${ex}</svg>`;
+const GR=[['#ff5d8f','#5a2d1b'],['#4db3ff','#222'],['#a77bff','#7a4a1b'],['#34d3b6','#2a1a14'],['#ffb02e','#6b3a1a']];
+const girls=(n=5,s=1)=>`<div class="row">${GR.slice(0,n).map(g=>girl(g[0],g[1],s)).join('')}</div>`;
+/* intro */
+async function intro(){P=.2;upCity();$('#city').classList.add('pan');show('<div id="ol"></div><div class="credit" style="position:fixed;bottom:calc(env(safe-area-inset-bottom) + 10px)">إعداد المعلمة: جواهر السبيعي</div>');
+for(const t of['بمناسبة اليوم العالمي للطفل','لكل طفلة حلم يستحق أن يتحقق','أهلًا بكِ في مدينة الأحلام','هنا نتعلم ونلعب ونبدع']){$('#ol').innerHTML=`<h1 class="pop">${t}</h1>`;await sleep(2500)}
+$('#ol').innerHTML=`<h1 class="pop">مدينة الأحلام</h1><p class="st" style="color:#fff;font-weight:800;text-shadow:0 2px 8px #7a3dd0">لكل طفلة حلم… ولكل كسر حكاية</p><div class="panel st" style="--d:.4s;width:auto;display:inline-block;margin:10px 0;padding:8px 22px"><h2 style="margin:0">تحويل الكسور الاعتيادية والعشرية</h2></div>${girls(5,.8)}<br><button class="btn" id="go">ابدئي رحلتكِ</button>`;ab($('#ol'));
+$('#go').onclick=()=>{openFx();$('#city').classList.remove('pan');P=0;upCity();map()}}
+/* map */
+const D=[0,0,0,0],NM=['متجر الألعاب','مصنع الألوان','حديقة الأمنيات','شجرة الأمنيات'],XY=[[320,230],[240,160],[150,100],[60,50]],CL=['#ff4f8b','#119c85','#f08a00','#6a3dd8'];
+function map(){const all=D.every(x=>x);let s='<div class="panel"><h2>خريطة مدينة الأحلام</h2><svg viewBox="0 0 400 270" class="vz" style="width:min(560px,100%)"><path d="M340 240 C260 240 300 160 240 160 C170 160 200 100 140 100 C90 100 110 60 60 55" stroke="#ffd24d" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round" fill="none" transform="translate(0 -4)"/>';
+XY.forEach(([x,y],i)=>{const un=i==0||D[i-1];s+=`<g ${un?`onclick="go(${i})" style="cursor:pointer"`:'opacity=".45"'}><circle cx="${x+20}" cy="${y+10}" r="30" fill="${D[i]?'#5ed16a':CL[i]}" stroke="#fff" stroke-width="5"/><text x="${x+20}" y="${y+19}" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">${i+1}</text><text x="${x+20}" y="${y+56}" text-anchor="middle" font-size="16" font-weight="900" fill="#3b2a6b">${NM[i]}</text></g>`});
+s+=`</svg><p>تقدّم المدينة: ${Math.round(P*100)}٪ — اختاري المحطة المضيئة</p>`;if(all)s+='<button class="btn b4" id="party">لنحتفل معًا</button>';show(s+'</div>');if(all)$('#party').onclick=finale}
+const go=i=>i<3?station(i):startQ();
+/* stations */
+let cur,si;const TT=['المحطة الأولى: متجر الألعاب — من الاعتيادي إلى العشري','المحطة الثانية: مصنع الألوان — من العشري إلى الاعتيادي','المحطة الثالثة: حديقة الأمنيات'];
+const bar=(t,n,c='#8b4a2b')=>{let s=`<svg viewBox="0 0 300 60" class="vz">`,w=300/t;for(let i=0;i<t;i++)s+=`<rect x="${i*w+2}" y="4" width="${w-4}" height="52" rx="8" fill="${i<n?c:'#f3e3d3'}" stroke="#5b3a29" stroke-width="2" style="animation:pop .4s ${i*.15}s both;transform-origin:${i*w+w/2}px 30px"/>`;return s+'</svg>'};
+const grid=(n,c='#ff6fb5')=>{let s='<svg viewBox="0 0 200 200" class="vz" style="width:min(300px,80%)">';for(let i=0;i<100;i++)s+=`<rect x="${(i%10)*20+1}" y="${Math.floor(i/10)*20+1}" width="18" height="18" rx="3" fill="${i<n?c:'#fff'}" stroke="#7a3dd0" stroke-width="1.5" ${i<n?`style="animation:pop .3s ${i*.025}s both;transform-origin:${(i%10)*20+10}px ${Math.floor(i/10)*20+10}px"`:''}/>`;return s+'</svg>'};
+const cols=(n,fill)=>{let s='<svg viewBox="0 0 300 90" class="vz">';for(let i=0;i<n;i++)s+=`<rect x="${i*30+2}" y="4" width="26" height="82" rx="5" fill="#fff" stroke="#7a3dd0" stroke-width="2"/><rect x="${i*30+2}" y="${86-82*(fill[i]||0)}" width="26" height="${82*(fill[i]||0)}" rx="5" fill="#f08a00"/>`;return s+'</svg>'};
+const L=(d,h)=>`<p class="st" style="--d:${d}s">${h}</p>`;
+const SL=[[
+()=>L(0,'لوح شوكولاتة مقسّم إلى ٤ أجزاء متساوية، لوّنّا ٣ منها')+bar(4,3)+L(1,`الجزء الملوّن يمثل <span class="eq">${F(3,4)}</span> (ثلاثة أرباع)`),
+()=>`<h3>الطريقة الأولى: قسمة البسط على المقام</h3>`+L(0,'<span class="eq">3 ÷ 4</span>: ٣ أقل من ٤، فنكتب <span class="c1">٠٫</span> ونضيف صفرًا')+L(1,'<span class="eq"><span class="c4">30</span> ÷ 4 = <span class="c1">7</span> ، الباقي <span class="c3">2</span></span>')+L(2,'<span class="eq"><span class="c3">20</span> ÷ 4 = <span class="c2">5</span> ، الباقي 0</span>')+L(3,'<span class="eq c1">3 ÷ 4 = 0.75</span>'),
+()=>`<h3>الطريقة الثانية: كسر مكافئ مقامه ١٠ أو ١٠٠ أو ١٠٠٠</h3>`+L(0,`<span class="eq">${F(3,4)} = ${F('3 <span class="c1">× 25</span>','4 <span class="c1">× 25</span>')} = ${F(75,100)} = 0.75</span>`)+grid(75)+L(1,'٤ × ٢٥ = ١٠٠ ، لذلك نضرب البسط في ٢٥ أيضًا'),
+()=>`<h3>الكسر غير الفعلي ${F(13,5)}</h3>`+L(0,`<span class="eq">13 ÷ 5 = <span class="c1">2</span> ، الباقي 3</span>`)+L(1,`<span class="eq">${F(13,5)} = ${M(2,3,5)} = 2 + <span class="c2">0.6</span> = 2.6</span>`)+L(2,`أو: <span class="eq">${F('13×2','5×2')} = ${F(26,10)} = 2.6</span>`),
+()=>`<h3>العدد الكسري ${M(2,3,4)}</h3>`+bar(4,4,'#ff8fc0').replace('class="vz"','class="vz" style="width:min(220px,60%);display:inline-block"')+bar(4,4,'#ff8fc0').replace('class="vz"','class="vz" style="width:min(220px,60%);display:inline-block"')+bar(4,3,'#ff4f8b')+L(1,'الوحدتان الكاملتان ستبقيان <span class="c1">٢</span> كما هما، ونحوّل الجزء الكسري فقط')+L(2,`<span class="eq">${M(2,3,4)} = <span class="c1">2</span> + ${F(3,4)} = 2 + <span class="c2">0.75</span> = 2.75</span>`)],
+[
+()=>L(0,'<span class="eq">0.75</span> = ٧ أعشار و٥ أجزاء من مئة')+grid(75)+L(1,`٧٥ مربعًا ملوّنًا من ١٠٠ ← <span class="eq">${F(75,100)}</span>`),
+()=>`<h3>التبسيط</h3>`+L(0,`<span class="eq">${F(75,100)} = ${F('75 <span class="c1">÷ 25</span>','100 <span class="c1">÷ 25</span>')} = ${F(3,4)}</span>`)+L(1,'القيمة المنزلية للرقم ٥ هي الجزء من مئة، فالمقام ١٠٠')+grid(75,'#34d3b6'),
+()=>`<h3>أعداد أكبر من الواحد: 1.6</h3>`+cols(10,[1,1,1,1,1,1,1,1,1,1]).replace('viewBox="0 0 300 90"','viewBox="0 0 300 90" style="width:min(300px,80%)"')+cols(10,[1,1,1,1,1,1,0,0,0,0])+L(0,`<span class="eq">1.6 = 1 + ${F(6,10)} = ${M(1,6,10)} = ${M(1,3,5)} = ${F(8,5)}</span>`),
+()=>`<h3>الأجزاء من ألف: 2.125</h3>`+L(0,'٠٫١٢٥ = عُشر كامل + ربع العُشر التالي')+cols(10,[1,.25])+L(1,`<span class="eq">2.125 = ${M(2,125,1000)} = ${M(2,1,8)} = ${F(17,8)}</span>`)+L(2,'قسمنا ١٢٥ و١٠٠٠ على ١٢٥')]];
+const TRY=[()=>'<p>اختاري كسرًا:</p>'+[[7,8],[9,20],[17,40],[3,25],[11,4]].map(([n,d])=>`<button onclick="t0(${n},${d})">${F(n,d)}</button>`).join('')+'<div id="out"></div>',
+()=>'<p>اختاري عددًا عشريًا:</p>'+['0.75','1.6','2.125','0.04','3.125'].map(x=>`<button onclick="t1('${x}')">${x}</button>`).join('')+'<div id="out"></div>'];
+function t0(n,d){const p=[10,100,1000].find(p=>p%d==0),k=p/d;$('#out').innerHTML=`<div class="eq">${F(n,d)} = ${F(n+'×'+k,d+'×'+k)} = ${F(n*k,p)} = <span class="c1">${dec(n,d)}</span></div><p>أو: ${n} ÷ ${d} = ${dec(n,d)}</p>`;ab($('#out'))}
+function t1(x){const k=x.split('.')[1].length,p=10**k,N=Math.round(x*p),g=gcd(N,p),n=N/g,d=p/g,w=Math.floor(n/d),r=n%d;$('#out').innerHTML=`<div class="eq">${x} = ${F(N,p)} = ${F(n,d)}${w?` = ${M(w,r,d)}`:''}</div>`;ab($('#out'))}
+function station(i){cur=i;si=0;draw()}
+function draw(){const last=cur==2||si>=SL[cur].length-1;let st,tr='';if(cur<2){st=SL[cur][si]();tr=TRY[cur]()}else st=cmp(0);
+show(`<div class="panel"><h2>${TT[cur]}</h2><div class="stage">${st}</div><div id="try">${tr}</div><div>${cur<2?'<button class="btn b2" onclick="si=0;draw()">إعادة الشرح</button>'+(last?'':'<button class="btn" onclick="si++;draw()">التالي</button>')+'<button class="btn b3" onclick="$(\'#try\').classList.toggle(\'on\')">جربي بنفسك</button>':''}${last?'<button class="btn b4" onclick="fin3()">أنهيتُ المحطة</button>':''}</div></div>`)}
+const fin3=()=>{D[cur]=1;addP(.15);openFx();map()};
+/* station 3 compare */
+const EX=['0.75','0.625','1.25','0.04','2.4'];
+function cmp(k){const x=EX[k],d0=x.split('.')[1].length,p=10**d0,N=Math.round(x*p),g=gcd(N,p),n=N/g,d=p/g,w=Math.floor(n/d),r=n%d;
+return`<div>${EX.map((e,i)=>`<button class="btn ${i==k?'b4':'b2'}" style="padding:6px 16px;font-size:20px" onclick="$('.stage').innerHTML=cmp(${i});ab($('.stage'))">${e}</button>`).join('')}</div><div class="cols"><div class="col" style="background:#ffe6f2"><h3>من اعتيادي إلى عشري</h3><p class="eq">${F(n,d)}</p><p class="st">اقسمي البسط على المقام:</p><p class="eq c1 st" style="--d:.5s">${n} ÷ ${d} = ${x}</p><p style="font-size:19px">أو اكتبي مقامه ${p}: <span class="eq" style="font-size:22px">${F(N,p)} = ${x}</span></p><p class="c1" style="font-size:40px">⟵</p></div><div class="col" style="background:#dcf7f1"><h3>من عشري إلى اعتيادي</h3><p class="eq">${x}</p><p class="st">القيمة المنزلية: ${['','أعشار','مئات','آلاف'][d0]==''?'':'الأجزاء من '+['','عشرة','مئة','ألف'][d0]}</p><p class="eq c2 st" style="--d:.5s">${F(N,p)} = ${F(N+'÷'+g,p+'÷'+g)} = ${F(n,d)}${w&&r?' = '+M(w,r,d):''}</p><p class="c2" style="font-size:40px">⟶</p></div></div><h2 style="margin-top:10px">شكلان مختلفان… وقيمة واحدة!</h2>${bar(10,0).slice(0,0)}`}
+/* questions */
+const H='<div class="pv"><span>آحاد</span><span>أعشار<br>'+F(1,10)+'</span><span>مئات<br>'+F(1,100)+'</span><span>آلاف<br>'+F(1,1000)+'</span></div>';
+const Q=[
+['d',1,`حوّلي ${F(7,8)} إلى كسر عشري`,'0.875',['0.78','1.143','0.0875'],'اقسمي ٧ على ٨، أو اضربي في ١٢٥ لتصل إلى مقام ١٠٠٠','٧ ÷ ٨ = ٠٫٨٧٥'],
+['m',1,`حوّلي ${M(2,3,4)} إلى عدد عشري`,'2.75',['2.34','2.25','3.4'],'الجزء الصحيح ٢ يبقى، حوّلي ٣/٤ فقط','٣/٤ = ٠٫٧٥ فيكون العدد ٢٫٧٥'],
+['d',2,`حوّلي ${F(13,5)} إلى عدد عشري`,'2.6',['1.35','2.35','0.26'],'اقسمي ١٣ على ٥ أو اضربي في ٢','١٣/٥ = ٢٦/١٠ = ٢٫٦'],
+['f',2,`حوّلي 3.125 إلى عدد كسري في أبسط صورة`,M(3,1,8),[M(3,125,100),M(3,1,25),M(3,1,5)],'٣٫١٢٥ = ٣ و١٢٥ جزءًا من ١٠٠٠، ثم بسّطي بالقسمة على ١٢٥','١٢٥/١٠٠٠ = ١/٨'],
+['f',2,`حوّلي 0.04 إلى كسر اعتيادي في أبسط صورة`,F(1,25),[F(1,4),F(2,5),F(1,40)],'٠٫٠٤ هو ٤ أجزاء من ١٠٠ لأن الرقم ٤ في منزلة المئات','٤/١٠٠ = ١/٢٥'],
+['i',2,`حوّلي 2.4 إلى كسر غير فعلي`,F(12,5),[F(24,5),F(4,12),F(12,10)],'٢٫٤ = ٢ و٤/١٠ = ٢ و٢/٥ ثم اضربي الجزء الصحيح','٢٫٤ = ٢٤/١٠ = ١٢/٥'],
+['e',2,`أوجدي البسط المفقود: ${F('؟',20)} = 0.35`,'7',null,'٠٫٣٥ = ٣٥/١٠٠، قسمة على ٥ تعطي المقام ٢٠','٣٥/١٠٠ = ٧/٢٠'],
+['c',3,`أيهما أكبر: ${M(2,3,5)} أم 2.65 ؟`,'2.65',[M(2,3,5),'متساويان','لا يمكن المقارنة'],'حوّلي ٣/٥ إلى ٠٫٦ ثم قارني ٢٫٦٠ مع ٢٫٦٥','٢٫٦٠ < ٢٫٦٥'],
+['x',3,`حوّلت طالبة ${M(3,1,4)} إلى 3.14. ما الصواب؟`,`الصواب 3.25 لأن ${F(1,4)} = 0.25`,['الصواب 3.4 لأن ١ و٤ تُكتبان بعد الفاصلة','3.14 صحيحة','الصواب 4.25'],'اقسمي ١ على ٤ ولا تضعي المقام بعد الفاصلة','١ ÷ ٤ = ٠٫٢٥ فالعدد ٣٫٢٥'],
+['o',3,`رتبي تصاعديًا: 0.6 ، ${F(1,2)} ، 0.45`,`0.45 ، ${F(1,2)} ، 0.6`,[`0.6 ، ${F(1,2)} ، 0.45`,`${F(1,2)} ، 0.45 ، 0.6`,`0.45 ، 0.6 ، ${F(1,2)}`],'حوّلي الجميع إلى عشري: ٠٫٦ ، ٠٫٥ ، ٠٫٤٥','٠٫٤٥ < ٠٫٥ < ٠٫٦'],
+['d',1,`حوّلي ${F(3,20)} إلى كسر عشري`,'0.15',['0.3','0.015','1.5'],'٢٠ × ٥ = ١٠٠','٣/٢٠ = ١٥/١٠٠ = ٠٫١٥'],
+['d',1,`حوّلي ${F(9,25)} إلى كسر عشري`,'0.36',['0.9','0.25','0.036'],'٢٥ × ٤ = ١٠٠','٩/٢٥ = ٣٦/١٠٠'],
+['d',3,`حوّلي ${F(17,40)} إلى كسر عشري`,'0.425',['0.17','0.34','0.0425'],'٤٠ × ٢٥ = ١٠٠٠','١٧ × ٢٥ = ٤٢٥ ← ٤٢٥/١٠٠٠'],
+['d',1,`حوّلي ${F(5,4)} إلى عدد عشري`,'1.25',['1.4','0.8','1.5'],'٥ ÷ ٤ = ١ والباقي ١، و١/٤ = ٠٫٢٥','٥/٤ = ١٫٢٥'],
+['m',2,`حوّلي ${M(1,7,20)} إلى عدد عشري`,'1.35',['1.7','1.07','1.2'],'٧/٢٠ = ٣٥/١٠٠','١ + ٠٫٣٥ = ١٫٣٥'],
+['f',1,`حوّلي 4.5 إلى عدد كسري`,M(4,1,2),[M(4,1,5),M(4,1,20),M(5,1,4)],'٠٫٥ = ٥/١٠ ثم بسّطي','٥/١٠ = ١/٢'],
+['f',2,`حوّلي 0.875 إلى كسر اعتيادي في أبسط صورة`,F(7,8),[F(8,75),F(7,10),F(875,100)],'٨٧٥/١٠٠٠ ÷ ١٢٥','٨٧٥ ÷ ١٢٥ = ٧ و١٠٠٠ ÷ ١٢٥ = ٨'],
+['f',3,`حوّلي 0.625 إلى كسر اعتيادي في أبسط صورة`,F(5,8),[F(3,5),F(6,25),F(5,6)],'٦٢٥/١٠٠٠ ÷ ١٢٥','٦٢٥/١٠٠٠ = ٥/٨'],
+['i',3,`حوّلي 7.2 إلى كسر غير فعلي في أبسط صورة`,F(36,5),[F(72,5),F(36,10),F(7,2)],'٧٫٢ = ٧٢/١٠ ثم بسّطي','٧٢/١٠ = ٣٦/٥'],
+['e',2,`أوجدي البسط المفقود: ${F('؟',25)} = 0.6`,'15',null,'٠٫٦ = ٦٠/١٠٠ ثم اقسمي على ٤','٦٠/١٠٠ = ١٥/٢٥'],
+['e',3,`أوجدي البسط المفقود: ${F('؟',40)} = 0.075`,'3',null,'٠٫٠٧٥ = ٧٥/١٠٠٠ ثم اقسمي على ٢٥','٧٥/١٠٠٠ = ٣/٤٠'],
+['c',1,`أي كسر يساوي 0.8 ؟`,F(4,5),[F(8,5),F(1,8),F(2,5)],'٠٫٨ = ٨/١٠','٨/١٠ = ٤/٥'],
+['c',2,`أي العبارات لا تساوي 0.25 ؟`,F(2,5),[F(1,4),F(25,100),F(5,20)],'حوّلي كل كسر إلى عشري','٢/٥ = ٠٫٤'],
+['c',3,`أيّها أكبر؟`,F(3,4),['0.7','0.07','0.699'],'٣/٤ = ٠٫٧٥','٠٫٧٥ هو الأكبر'],
+['l',2,`قُسمت بيتزا إلى 8 قطع متساوية وأكلت سارة 3 قطع. اكتبي ما أكلته كعدد عشري`,'0.375',['0.38','3.8','0.83'],'الجزء المأكول ٣/٨','٣ ÷ ٨ = ٠٫٣٧٥'],
+['l',3,`اشترت منى ${F(3,4)} كجم تفاحًا و 0.7 كجم برتقالًا. أيهما أكثر؟`,'التفاح',['البرتقال','متساويان','لا يمكن المقارنة'],'حوّلي ٣/٤ إلى عشري','٠٫٧٥ > ٠٫٧٠'],
+['m',3,`حوّلي ${M(1,3,8)} إلى عدد عشري`,'1.375',['1.38','1.125','13.8'],'٣ ÷ ٨ = ٠٫٣٧٥ تمامًا (لا تقرّبي)','١ + ٠٫٣٧٥ = ١٫٣٧٥'],
+['x',3,`كتبت طالبة 0.6 = ${F(6,100)}. ما الخطأ؟`,`0.6 = ${F(6,10)} = ${F(3,5)} والمقام ١٠ وليس ١٠٠`,['لا خطأ في الحل',`0.6 = ${F(1,6)}`,`0.6 = ${F(6,1)}`],'الرقم ٦ في منزلة الأعشار','٦ أعشار = ٦/١٠'],
+['e',2,`أوجدي المقام المفقود: ${F(3,'؟')} = 0.15`,'20',null,'٠٫١٥ = ١٥/١٠٠ ثم اقسمي على ٥','١٥/١٠٠ = ٣/٢٠'],
+['o',3,`رتبي تنازليًا: 1.2 ، ${M(1,1,4)} ، 1.05`,`${M(1,1,4)} ، 1.2 ، 1.05`,[`1.05 ، 1.2 ، ${M(1,1,4)}`,`1.2 ، ${M(1,1,4)} ، 1.05`,`${M(1,1,4)} ، 1.05 ، 1.2`],'١/٤ = ٠٫٢٥ فالعدد ١٫٢٥','١٫٢٥ > ١٫٢ > ١٫٠٥']];
+let QS,qi,cq,bad;
+function pick(){const groups=[Q.filter(q=>q[0]==='d'),Q.filter(q=>q[0]==='m'),Q.filter(q=>q[0]==='f' && !q[2].includes('عدد كسري')),Q.filter(q=>q[0]==='f' && q[2].includes('عدد كسري'))];return groups.map(g=>g[rnd(g.length)])}
+const tree=n=>{let s='<svg viewBox="0 0 300 120" style="width:min(380px,90%)"><rect x="140" y="80" width="20" height="40" fill="#8b5a2b"/><ellipse cx="150" cy="50" rx="140" ry="48" fill="#5ecb6a"/>';for(let i=0;i<4;i++){const x=60+i*60,y=48;s+=`<path d="M${x} ${y-10} L${x+3} ${y-3} L${x+11} ${y-3} L${x+5} ${y+2} L${x+7} ${y+10} L${x} ${y+5} L${x-7} ${y+10} L${x-5} ${y+2} L${x-11} ${y-3} L${x-3} ${y-3}Z" fill="${i<n?'#ffd400':'#b7e3bd'}" ${i<n?'class="lit" style="transform-origin:'+x+'px '+y+'px"':''}/>`}return s+'</svg>'};
+let got=0;
+function startQ(){QS=pick();qi=0;got=0;showQ()}
+function showQ(){if(qi>=QS.length){D[3]=1;openFx();return map()}cq=QS[qi];bad=0;const mc=cq[4];
+show(`<div class="panel">${tree(got)}<p style="font-size:18px">السؤال ${qi+1} من ${QS.length}</p><p>${cq[2]}</p><div id="ops">${mc?shuf([cq[3],...cq[4]]).map(o=>`<button class="opt" data-o="${encodeURIComponent(o)}">${o}</button>`).join(''):'<input id="inp" inputmode="decimal" style="font:800 28px inherit;width:120px;text-align:center;border-radius:14px;border:3px solid #cdb9ff;padding:6px"><button class="btn b3" id="chk">تحقق</button>'}</div><div id="fb"></div></div>`);
+if(mc)document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(b,decodeURIComponent(b.dataset.o)===cq[3]));else $('#chk').onclick=()=>{const v=$('#inp').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').trim();ans(null,v==cq[3])}}
+function ans(b,right){if(right){ok();starFx();got++;addP(.55/QS.length);if(b)b.classList.add('good');document.querySelectorAll('.opt').forEach(o=>o.disabled=true);$('#fb').innerHTML=`<p style="color:#119c85;font-weight:800">أحسنتِ! ${cq[6]}</p><button class="btn b4" onclick="qi++;showQ()">التالي</button>`;$('.panel svg').outerHTML=tree(got)}else{no();bad++;if(b){b.classList.add('bad');b.disabled=true}$('#fb').innerHTML=`<div style="background:#fff3cf;border-radius:18px;padding:8px"><p style="color:#c45a00;font-weight:800">فكّري مرة أخرى! تلميح:</p><p style="font-size:20px">${cq[5]}</p>${H}</div>`}ab($('#screen'))}
+/* finale */
+const cp=(c)=>`<span class="float" style="left:${rnd(90)}%;bottom:-40px;animation-delay:-${rnd(9)}s;color:${c}">★</span>`;
+const SC=[
+`<h1 class="cap">أحلام صغيرة… ومستقبل كبير</h1><div></div>${girls(5,1.1)}`,
+`<div class="cap">من حقكِ أن تتعلمي</div>${[1,2,3,4,5,6].map(i=>`<span class="float" style="left:${i*15}%;bottom:-40px;animation-delay:-${i*1.4}s">${[F(3,4),'0.75',F(1,2),'0.5',F(7,8),'0.875'][i-1]}</span>`).join('')}${`<div class="row">${GR.slice(0,4).map(g=>girl(g[0],g[1],1.1,'<rect x="22" y="104" width="56" height="34" rx="4" fill="#fff" stroke="#7a3dd0" stroke-width="3"/><path d="M50 104V138" stroke="#7a3dd0" stroke-width="3"/>')).join('')}</div>`}`,
+`<div class="cap">من حقكِ أن تلعبي وتفرحي</div><svg viewBox="0 0 400 220" style="width:min(520px,95%)"><path d="M60 210 L110 20 L160 210M240 210 L290 20 L340 210M110 20H290" stroke="#d6246e" stroke-width="10" fill="none"/><g style="transform-origin:200px 20px;animation:sw 2.2s ease-in-out infinite"><path d="M170 20V150M230 20V150" stroke="#fff" stroke-width="4"/><rect x="160" y="150" width="80" height="12" rx="6" fill="#ffd24d"/><circle cx="200" cy="125" r="20" fill="#f6c9a4"/><rect x="182" y="140" width="36" height="12" rx="6" fill="#ff5d8f"/><path d="M178 112 Q200 90 222 112Z" fill="#5a2d1b"/></g></svg>${girls(3,1)}`,
+`<div class="cap">من حقكِ أن تحلمي وتبدعي</div><div class="row">${[['#fff','#5a2d1b','<path d="M36 84 Q50 130 64 84" stroke="#333" fill="none" stroke-width="3"/><circle cx="50" cy="124" r="6" fill="#999"/>','الطبيبة'],['#ff9a2e','#222','<path d="M24 40 Q50 4 76 40Z" fill="#ffd400"/>','المهندسة'],['#4db3ff','#7a4a1b','<circle cx="40" cy="55" r="9" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="60" cy="55" r="9" fill="none" stroke="#333" stroke-width="2.5"/>','المعلمة'],['#a77bff','#2a1a14','<path d="M70 120 h18 l-5 -18 v-12 h-8 v12z" fill="#7fffd4" stroke="#333" stroke-width="2"/>','العالمة']].map(g=>`<div>${girl(g[0],g[1],1.1,g[2])}<div class="msg" style="padding:2px 10px;font-size:18px">${g[3]}</div></div>`).join('')}</div>`,
+`<div class="cap">لكل طفلة الحق في حياة مليئة بالأمان والمحبة</div>${[1,2,3,4,5,6,7].map(i=>`<svg class="float" style="left:${i*13}%;bottom:-50px;animation-delay:-${i*1.2}s" width="44" viewBox="0 0 24 22"><path d="M12 21 C-6 8 4 -3 12 5 C20 -3 30 8 12 21Z" fill="${['#ff4f8b','#ff8fc0','#ff6b6b'][i%3]}"/></svg>`).join('')}${girls(4,1)}`,
+`<div class="big">كل عام وأنتنّ بخير</div><div class="row">${girls(5,.9)}</div><div class="msg" style="background:#d6246eee;color:#fff;font-size:clamp(18px,3vw,28px)">معلمتكنّ / جواهر السبيعي</div>`];
+const W=[.13,.16,.16,.17,.16,.22];let tm;
+function finale(){const a=$('#song');fin=1;P=1;upCity();document.querySelectorAll('.bl').forEach(b=>b.style.opacity=1);$('#snd').textContent='إيقاف';
+show(`<div id="fin">${SC.map((h,i)=>`<div class="sc" id="sc${i}">${h}</div>`).join('')}</div>`);
+a.currentTime=0;a.play().catch(()=>{});let now=-1;clearInterval(tm);
+tm=setInterval(()=>{const d=a.duration||200,t=a.currentTime/d;let c=0,s=0;W.forEach((w,i)=>{s+=w;if(t>=s-w)c=i});if(c!=now){now=c;document.querySelectorAll('.sc').forEach((e,i)=>e.classList.toggle('on',i==c));if(c==5)for(let i=0;i<5;i++)setTimeout(confetti,i*300);starFx()}
+$('#fin').style.setProperty('--b',(.5+.5*Math.cos(a.currentTime*4*Math.PI)).toFixed(2));if(Math.random()<.5)confetti();
+if(a.ended&&!$('#again')){$('#snd').textContent='الصوت';fin=0;const b=document.createElement('button');b.id='again';b.className='btn b4';b.textContent='لنحتفل مرة أخرى';b.style.cssText='position:fixed;bottom:4px;left:50%;transform:translateX(-50%);z-index:9;padding:6px 18px;font-size:16px';b.onclick=finale;document.body.appendChild(b)}},250);
+const old=$('#again');if(old)old.remove()}
+function confetti(){const e=document.createElement('div');e.className='cf';e.style.cssText=`left:${rnd(100)}%;background:${['#ff4f8b','#ffd24d','#4db3ff','#5ed16a','#a77bff'][rnd(5)]};--t:${3+rnd(4)}s`;$('#fx').appendChild(e);setTimeout(()=>e.remove(),7000)}
+buildCity();balloons();intro();
+</script></body></html>
