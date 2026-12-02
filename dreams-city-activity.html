@@ -154,10 +154,10 @@ const SC=[
 const W=[.13,.16,.16,.17,.16,.22];let tm;
 function finale(){const a=$('#song');fin=1;P=1;upCity();document.querySelectorAll('.bl').forEach(b=>b.style.opacity=1);$('#snd').textContent='إيقاف';
 show(`<div id="fin">${SC.map((h,i)=>`<div class="sc" id="sc${i}">${h}</div>`).join('')}</div>`);
-a.currentTime=0;a.play().catch(()=>{});let now=-1;clearInterval(tm);
-tm=setInterval(()=>{const d=a.duration||200,t=a.currentTime/d;let c=0,s=0;W.forEach((w,i)=>{s+=w;if(t>=s-w)c=i});if(c!=now){now=c;document.querySelectorAll('.sc').forEach((e,i)=>e.classList.toggle('on',i==c));if(c==5)for(let i=0;i<5;i++)setTimeout(confetti,i*300);starFx()}
+a.currentTime=0;const started=Date.now();let failed=false;a.play().catch(()=>{failed=true});let now=-1;clearInterval(tm);
+tm=setInterval(()=>{const d=a.duration||200,t=a.ended?1:((failed||a.currentTime===0&&Date.now()-started>2500)?Math.min(1,(Date.now()-started)/30000):a.currentTime/d);let c=0,s=0;W.forEach((w,i)=>{s+=w;if(t>=s-w)c=i});if(t>=1)c=5;if(c!=now){now=c;document.querySelectorAll('.sc').forEach((e,i)=>e.classList.toggle('on',i==c));if(c==5)for(let i=0;i<5;i++)setTimeout(confetti,i*300);starFx()}
 $('#fin').style.setProperty('--b',(.5+.5*Math.cos(a.currentTime*4*Math.PI)).toFixed(2));if(Math.random()<.5)confetti();
-if(a.ended&&!$('#again')){$('#snd').textContent='الصوت';fin=0;const b=document.createElement('button');b.id='again';b.className='btn b4';b.textContent='لنحتفل مرة أخرى';b.style.cssText='position:fixed;bottom:4px;left:50%;transform:translateX(-50%);z-index:9;padding:6px 18px;font-size:16px';b.onclick=finale;document.body.appendChild(b)}},250);
+if((a.ended||t>=1)&&!$('#again')){$('#snd').textContent='الصوت';fin=0;const b=document.createElement('button');b.id='again';b.className='btn b4';b.textContent='لنحتفل مرة أخرى';b.style.cssText='position:fixed;bottom:4px;left:50%;transform:translateX(-50%);z-index:9;padding:6px 18px;font-size:16px';b.onclick=finale;document.body.appendChild(b)}},250);
 const old=$('#again');if(old)old.remove()}
 function confetti(){const e=document.createElement('div');e.className='cf';e.style.cssText=`left:${rnd(100)}%;background:${['#ff4f8b','#ffd24d','#4db3ff','#5ed16a','#a77bff'][rnd(5)]};--t:${3+rnd(4)}s`;$('#fx').appendChild(e);setTimeout(()=>e.remove(),7000)}
 buildCity();balloons();intro();
