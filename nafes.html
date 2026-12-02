@@ -254,6 +254,7 @@ footer{color:#ebd6ac;border-top-color:#c3add15c}
 a[href="nafes-library.html"]{background:linear-gradient(125deg,#d8b97f,#f6e3bd)!important;color:#30304c!important}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
+.nafes-fraction{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;direction:ltr;unicode-bidi:isolate;line-height:1.15;margin:0 .16em;min-width:1.1em;white-space:nowrap;font-variant-numeric:tabular-nums}.nafes-fraction>span{padding:.12em .18em}.nafes-fraction>span:first-child{border-bottom:1.5px solid currentColor}
 </style>
 </head>
 
@@ -452,6 +453,23 @@ let recoveryToken="";
 let teacherQuestionCache=[];
 let analyticsSkills=[];
 
+function renderFractionText(el,value){
+  const str=String(value??"");
+  const re=/([0-9٠-٩۰-۹]+)\s*[⁄\/∕]\s*([0-9٠-٩۰-۹]+)/g;
+  let last=0;
+  el.replaceChildren();
+  for(const m of str.matchAll(re)){
+    el.append(document.createTextNode(str.slice(last,m.index)));
+    const f=document.createElement("span");
+    f.className="nafes-fraction";
+    f.setAttribute("aria-label",m[1]+" على "+m[2]);
+    const n=document.createElement("span"),d=document.createElement("span");
+    n.textContent=m[1];d.textContent=m[2];
+    f.append(n,d);el.append(f);
+    last=m.index+m[0].length;
+  }
+  el.append(document.createTextNode(str.slice(last)));
+}
 function show(id,on){
   $(id).classList.toggle("hidden",!on);
 }
@@ -565,7 +583,7 @@ async function loadStudent(){
     title.textContent="السؤال "+(i+1)+" | "+(q.lesson_title||"الرياضيات");
 
     const question=document.createElement("p");
-    question.textContent=q.question_text||"";
+    renderFractionText(question,q.question_text||"");
     box.append(title,question);
 
     if(q.chosen_choice){
@@ -583,7 +601,7 @@ async function loadStudent(){
       [["a","أ"],["b","ب"],["c","ج"],["d","د"]].forEach(([value,letter])=>{
         const button=document.createElement("button");
         button.className="choice";
-        button.textContent="◯ "+letter+" - "+(q["choice_"+value]??"");
+        renderFractionText(button,"◯ "+letter+" - "+(q["choice_"+value]??""));
 
         button.onclick=async()=>{
           if(!confirm("هل تريدين اعتماد الإجابة؟"))return;
@@ -663,7 +681,7 @@ async function loadTeacher(){
     title.textContent=q.lesson_title||"الرياضيات";
 
     const p=document.createElement("p");
-    p.textContent=q.question_text||"";
+    renderFractionText(p,q.question_text||"");
 
     const state=document.createElement("p");
     state.className="muted";
