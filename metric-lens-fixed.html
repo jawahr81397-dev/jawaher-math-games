@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عدسة القياس | لكل شيء مقياس</title>
+<style>
+:root{--ink:#1d2b5a;--sky:#2f9bd9;--lil:#8a63d2;--tur:#17b8a6;--yel:#ffd24a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Geeza Pro","Segoe UI",Tahoma,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 8%,#fff 0,#d6f1ff 28%,#e5dbff 68%,#c9f3ee 100%) fixed;overflow-x:hidden}
+.bub{position:fixed;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff9,#bfe6ff44);animation:fl 7s ease-in-out infinite;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px}
+header b{font-size:18px;flex:1}
+.ib{width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #b9c8f0;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+#rl{display:none;position:relative;height:26px;margin:2px 0 10px;border-radius:8px;background:#fff8;overflow:hidden;box-shadow:inset 0 0 0 2px #fff}
+#rf{position:absolute;inset:0 auto 0 auto;right:0;width:0;background:linear-gradient(270deg,#ffd24a,#fff2b0);box-shadow:0 0 18px #ffd24a;transition:width .5s}
+#rl:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(270deg,#5a6fb0 0 2px,transparent 2px 4%);-webkit-mask:linear-gradient(#000 0 45%,transparent 45%);mask:linear-gradient(#000 0 45%,transparent 45%)}
+main{background:#ffffffcc;border-radius:30px;padding:20px 16px 24px;box-shadow:0 18px 40px #4a63a933,inset 0 0 0 3px #fff;min-height:60vh;text-align:center}
+h1{font-size:clamp(38px,9vw,66px);margin:4px 0;background:linear-gradient(90deg,#2f9bd9,#8a63d2,#17b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:6px 0 10px}h3{font-size:clamp(20px,4.6vw,28px);margin:10px 0 14px;line-height:1.5}
+.lead{font-size:clamp(17px,3.8vw,22px);line-height:1.9;max-width:640px;margin:8px auto 16px}
+input{font:inherit;padding:12px 16px;border-radius:16px;border:3px solid #c9d6f7;width:min(380px,90%);text-align:center;margin-bottom:14px;color:var(--ink)}
+.btn{font:inherit;font-size:clamp(18px,4vw,24px);font-weight:700;padding:13px 34px;border:0;border-radius:40px;background:linear-gradient(#ffe27a,#ffc42e);color:#5a3b00;box-shadow:0 6px 0 #c9951a,0 14px 22px #c9951a44;cursor:pointer;margin:6px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c9951a}
+.btn.alt{background:linear-gradient(#dff4ff,#9fd8ff);color:#0d4a7a;box-shadow:0 6px 0 #5ea7d6}
+.pulse{animation:pu 1.8s infinite}
+@keyframes pu{50%{transform:scale(1.06)}}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.stage{display:flex;justify-content:center}
+.stage svg{width:min(76vw,360px);height:auto;filter:drop-shadow(0 12px 12px #3a5ea055);animation:fl 4.5s ease-in-out infinite}
+svg.sm{width:70px;height:50px;animation:none;filter:none}
+.tag{display:inline-block;color:#fff;font-weight:700;padding:6px 18px;border-radius:20px;margin-bottom:8px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:720px;margin:0 auto}
+.opt{font:inherit;font-size:clamp(17px,3.8vw,21px);font-weight:700;padding:14px 8px;border-radius:22px;border:0;background:linear-gradient(#fff,#e9e0ff);color:var(--ink);box-shadow:0 5px 0 #b9aee6;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.opt:active{transform:translateY(3px)}
+.opt.right{background:linear-gradient(#c8f7e6,#5fdcb4);box-shadow:0 5px 0 #2aa883}
+.opt.no{background:#eee;color:#999;box-shadow:none;text-decoration:line-through}
+.fb{margin:16px auto 0;max-width:720px;padding:14px 16px;border-radius:22px;line-height:1.9;font-size:clamp(16px,3.6vw,20px);animation:pop .4s}
+.fb.good{background:#e1fbf1;border:3px solid #5fdcb4}
+.fb.hint{background:#fff6d6;border:3px solid #ffd24a}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.cmp{display:flex;align-items:center;justify-content:center;gap:6px}.cmp figure{margin:0;flex:1;font-size:14px}.cmp svg{width:100%;max-width:170px;height:auto}.vs{font-weight:700;color:#c9951a}
+.need{display:inline-block;background:#efe8ff;border:3px dashed var(--lil);border-radius:18px;padding:8px 18px;font-weight:700;font-size:clamp(17px,4vw,22px)}
+.note{font-size:14px;margin:6px}
+.tabs,.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.tb,.chip{font:inherit;font-weight:700;border:0;border-radius:18px;padding:10px 20px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #c5d2f2;cursor:pointer}
+.tb.on{background:var(--c);color:#fff;box-shadow:0 4px 0 #0003}.chip.on{background:#ffe27a;box-shadow:0 4px 0 #c9951a}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:12px 0;text-align:right}
+@media(max-width:620px){.panel{grid-template-columns:1fr;text-align:center}}
+.tool{display:flex;align-items:center;gap:8px;background:#eaf6ff;border-radius:16px;padding:4px 12px;justify-content:center}
+.why{background:#f1ecff;border-radius:14px;padding:8px 12px;line-height:1.8}
+.mast{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;max-width:620px;margin:6px auto;text-align:right}
+.bar{height:16px;background:#e3e8f8;border-radius:10px;overflow:hidden;grid-column:1/-1}.bar i{display:block;height:100%;background:linear-gradient(270deg,#17b8a6,#ffd24a);border-radius:10px}
+.meds{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.md{width:100px;font-size:13px;font-weight:700;opacity:.55;filter:grayscale(1)}.md.on{opacity:1;filter:none;animation:fl 3s ease-in-out infinite}.md svg{width:80px}
+#cert{margin:16px auto;max-width:760px;padding:26px 18px;border-radius:20px;background:#fff;border:10px double #ffd24a;outline:4px solid #8a63d2;outline-offset:-22px;line-height:2}
+#cert h2{font-size:clamp(28px,6vw,44px);color:var(--lil);margin:0}#cert .nm{font-size:clamp(26px,6vw,40px);font-weight:700;color:var(--sky);border-bottom:3px dotted #ffd24a;display:inline-block;padding:0 24px}
+footer{text-align:center;font-size:13px;line-height:1.8;margin:12px 0 4px;color:#3b4a80}
+.st{position:fixed;width:46px;height:46px;pointer-events:none;z-index:9;animation:bs .9s ease-out forwards}
+@keyframes bs{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2) rotate(120deg);opacity:0}}
+.mag{max-width:480px;width:100%;margin:0 auto}
+@keyframes sw{0%,10%{transform:translateX(0)}22%,32%{transform:translateX(88px)}44%,54%{transform:translateX(176px)}66%,76%{transform:translateX(264px)}88%,100%{transform:translateX(352px)}}
+.lens{animation:sw 10s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+button{touch-action:manipulation;position:relative;z-index:2} button svg{pointer-events:none} .stage svg,.mag{pointer-events:none} @page{size:A4 landscape;margin:12mm} @media print{html,body{background:white!important;margin:0!important;min-height:0!important;overflow:visible!important} #app,main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important;background:none!important;box-shadow:none!important} header,footer,#rl,.bub,.st,main>:not(#cert){display:none!important} #cert{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:12mm!important;box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact} #cert *{animation:none!important} }
+.wide #app{max-width:none}.wide main{min-height:80vh}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<div class="bub" style="width:90px;height:90px;top:8%;left:6%"></div><div class="bub" style="width:60px;height:60px;top:55%;right:5%;animation-delay:-3s"></div><div class="bub" style="width:120px;height:120px;bottom:6%;left:10%;animation-delay:-5s"></div>
+<div id="app">
+<header><b>عدسة القياس</b><button class="ib" id="sb" onclick="tsnd()" aria-label="الصوت">صوت</button><button class="ib" id="fs" onclick="tfs()" aria-label="ملء الشاشة">ملء</button></header>
+<div id="rl"><i id="rf"></i></div>
+<main id="M"></main>
+<footer>إعداد وتصميم المعلمة / جواهر السبيعي<br>الابتدائية التاسعة عشرة بالهفوف<br>جوهرة ماث</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),M=$('M');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ألوان متدرجة ثلاثية الأبعاد */
+const GR={B:['#a8dcff','#2f80d9'],Y:['#fff0a0','#f2b400'],R:['#ff9aa8','#d9304b'],G:['#a6f0a0','#2b9a45'],L:['#d9c8ff','#7a55cc'],T:['#a0f3e6','#12a595'],W:['#ffffff','#c9d3ee'],O:['#ffc58a','#f0701f'],N:['#c98a5a','#6a3a1a'],S:['#f4f6fb','#98a3bd'],E:['#fff6dc','#e2c58f']};
+$('defs').innerHTML=Object.entries(GR).map(([k,[a,b]])=>`<linearGradient id="l${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="r${k}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join('');
+const tk=(n,y)=>Array.from({length:n},(_,i)=>`M${25+i*(150/(n-1))} ${y}v${i%5?10:18}`).join('');
+const bt=g=>`<path d="M80 24h40v14l14 16v72q0 6-6 6H72q-6 0-6-6V54l14-16z" fill="#dff3ff" opacity=".85"/><path d="M68 74h64v52H68z" fill="url(#l${g})"/><rect x="82" y="8" width="36" height="18" rx="5" fill="url(#lL)"/>`;
+const pile=(a,b)=>`<ellipse cx="100" cy="116" rx="40" ry="9" fill="${b}"/><polygon points="66,114 100,70 134,114" fill="${a}"/><g fill="#fff8"><circle cx="90" cy="102" r="3"/><circle cx="108" cy="94" r="3"/><circle cx="100" cy="108" r="3"/></g>`;
+const I={
+card:`<rect x="35" y="55" width="130" height="72" rx="9" fill="#2a64b8"/><rect x="35" y="48" width="130" height="72" rx="9" fill="url(#lB)"/><rect x="48" y="62" width="30" height="22" rx="4" fill="url(#lY)"/><rect x="48" y="96" width="70" height="7" rx="3" fill="#fff9"/>`,
+pencil:`<g transform="rotate(-8 100 70)"><rect x="22" y="56" width="24" height="28" rx="6" fill="url(#lR)"/><rect x="45" y="56" width="10" height="28" fill="url(#lS)"/><rect x="55" y="56" width="95" height="28" fill="url(#lY)"/><rect x="55" y="68" width="95" height="5" fill="#fff6"/><polygon points="150,56 182,70 150,84" fill="#f2d3a5"/><polygon points="170,64 182,70 170,76" fill="#334"/></g>`,
+brush:`<g transform="rotate(-10 100 70)"><rect x="22" y="62" width="112" height="16" rx="8" fill="url(#lT)"/><rect x="124" y="52" width="50" height="14" rx="4" fill="url(#lL)"/><path d="M130 52v-12M140 52v-12M150 52v-12M160 52v-12M169 52v-12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`,
+door:`<rect x="62" y="6" width="76" height="124" rx="5" fill="#6a3fb0"/><rect x="68" y="12" width="64" height="118" rx="3" fill="url(#lL)"/><rect x="76" y="22" width="48" height="40" rx="3" fill="#fff5"/><rect x="76" y="72" width="48" height="48" rx="3" fill="#fff4"/><circle cx="123" cy="76" r="5" fill="url(#rY)"/>`,
+field:`<polygon points="30,48 170,48 196,122 4,122" fill="url(#lG)"/><g fill="none" stroke="#fff" stroke-width="3"><polygon points="46,58 154,58 177,112 23,112"/><path d="M100 58v54"/><ellipse cx="100" cy="85" rx="16" ry="9"/></g>`,
+road:`<polygon points="85,40 115,40 192,130 8,130" fill="#56627a"/><path d="M100 42v88" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/><rect x="20" y="22" width="36" height="28" fill="url(#lO)"/><polygon points="16,22 38,6 60,22" fill="url(#lR)"/><rect x="144" y="22" width="36" height="28" fill="url(#lB)"/><polygon points="140,22 162,6 184,22" fill="url(#lL)"/>`,
+clip:`<path d="M72 104V46a18 18 0 0 1 36 0v60a11 11 0 0 1-22 0V56" fill="none" stroke="#98a3bd" stroke-width="8" stroke-linecap="round"/><path d="M72 104V46a18 18 0 0 1 36 0" fill="none" stroke="#fff8" stroke-width="3"/>`,
+coin:`<ellipse cx="100" cy="98" rx="50" ry="16" fill="#a87200"/><rect x="50" y="86" width="100" height="12" fill="#a87200"/><ellipse cx="100" cy="86" rx="50" ry="16" fill="url(#lY)"/><ellipse cx="100" cy="86" rx="36" ry="10" fill="none" stroke="#fff9" stroke-width="3"/>`,
+car:`<path d="M20 100v-22l24-6 22-24h60l22 24 22 6v22z" fill="url(#lR)"/><path d="M72 52h52l16 20H56z" fill="#cdeeff"/><circle cx="58" cy="102" r="15" fill="#334"/><circle cx="148" cy="102" r="15" fill="#334"/><circle cx="58" cy="102" r="6" fill="#ccd"/><circle cx="148" cy="102" r="6" fill="#ccd"/>`,
+salt:pile('#f4f7ff','#b9c4e6'),sesame:pile('#ecd09a','#b38a3f'),
+pill:`<g transform="rotate(-25 100 70)"><rect x="55" y="52" width="90" height="36" rx="18" fill="url(#lW)"/><path d="M100 52H127a18 18 0 0 1 0 36H100z" fill="url(#lR)"/></g>`,
+apple:`<ellipse cx="100" cy="84" rx="48" ry="44" fill="url(#rR)"/><path d="M100 42q4-18 14-24" stroke="#5a3b1e" stroke-width="5" fill="none"/><path d="M104 36q22-14 32 4q-20 10-32-4z" fill="url(#lG)"/>`,
+choc:`<rect x="48" y="40" width="104" height="82" rx="8" fill="#3a1d0e"/><rect x="48" y="32" width="104" height="82" rx="8" fill="url(#lN)"/><path d="M82 32v82M117 32v82M48 59h104M48 87h104" stroke="#2a150a" stroke-width="3"/>`,
+bag:`<rect x="55" y="28" width="90" height="100" rx="22" fill="url(#lL)"/><rect x="68" y="70" width="64" height="40" rx="10" fill="url(#lT)"/><path d="M80 30q20-26 40 0" fill="none" stroke="#6a3fb0" stroke-width="7"/><rect x="82" y="84" width="36" height="6" rx="3" fill="#fff9"/>`,
+sack:`<path d="M55 40q45-20 90 0l10 82q-55 14-110 0z" fill="url(#lE)"/><path d="M60 38q40-12 80 0l-6-14q-34-8-68 0z" fill="#d9b25a"/><text x="100" y="92" font-size="30" font-weight="700" text-anchor="middle" fill="#7a4a10">أرز</text>`,
+egg:`<ellipse cx="100" cy="76" rx="38" ry="48" fill="url(#rE)"/>`,
+melon:`<ellipse cx="100" cy="76" rx="62" ry="50" fill="url(#rG)"/><path d="M100 26q-24 50 0 100M100 26q24 50 0 100M50 52q50 24 100 0" stroke="#1e6b32" stroke-width="5" fill="none" opacity=".6"/>`,
+spoon:`<path d="M92 66L180 102" stroke="#98a3bd" stroke-width="10" stroke-linecap="round"/><ellipse cx="62" cy="64" rx="38" ry="24" fill="url(#lS)"/><ellipse cx="62" cy="62" rx="30" ry="16" fill="#cfe9ff"/>`,
+perfume:`<rect x="62" y="56" width="76" height="68" rx="14" fill="url(#lL)"/><rect x="74" y="66" width="52" height="46" rx="8" fill="#fff5"/><rect x="88" y="40" width="24" height="18" fill="url(#lY)"/><rect x="82" y="22" width="36" height="20" rx="6" fill="url(#lS)"/>`,
+dropper:`<rect x="92" y="44" width="16" height="70" rx="6" fill="#dff3ff" stroke="#7bb" stroke-width="2"/><rect x="94" y="78" width="12" height="34" fill="url(#lT)"/><path d="M100 114l-4 14h8z" fill="#cde"/><ellipse cx="100" cy="30" rx="16" ry="22" fill="url(#lR)"/>`,
+juicebox:`<rect x="60" y="34" width="80" height="94" rx="8" fill="url(#lO)"/><rect x="60" y="34" width="80" height="22" fill="#fff4"/><circle cx="100" cy="88" r="18" fill="url(#rY)"/><path d="M112 34l12-24h14" stroke="#e33" stroke-width="5" fill="none"/>`,
+cup:`<path d="M138 62q26 4 18 26q-6 12-24 10" fill="none" stroke="#17b8a6" stroke-width="8"/><path d="M62 44h76l-8 78H70z" fill="url(#lT)"/><ellipse cx="100" cy="44" rx="38" ry="8" fill="#7a4a2a"/>`,
+pitcher:`<path d="M140 52q38 0 32 34q-4 20-34 20" fill="none" stroke="#3a86d6" stroke-width="9"/><path d="M56 36h84l-8 90H64z" fill="#dff3ff" opacity=".9"/><path d="M60 64h76l-4 62H64z" fill="url(#lB)"/><path d="M56 36l-14 8" stroke="#3a86d6" stroke-width="7"/>`,
+tank:`<path d="M60 106v24M140 106v24" stroke="#556" stroke-width="8"/><rect x="40" y="30" width="120" height="76" rx="14" fill="url(#lB)"/><ellipse cx="100" cy="30" rx="60" ry="10" fill="#bfe6ff"/><rect x="40" y="48" width="120" height="14" fill="#fff3"/>`,
+bucket:`<path d="M54 46q46-52 92 0" fill="none" stroke="#889" stroke-width="5"/><path d="M52 46h96l-12 78H64z" fill="url(#lO)"/><ellipse cx="100" cy="46" rx="48" ry="9" fill="#9fd8ff"/>`,
+bigbottle:bt('T'),jbottle:bt('O'),
+tub:`<path d="M50 114v14M150 114v14" stroke="#889" stroke-width="7"/><path d="M146 44q14-26 30-12" fill="none" stroke="#889" stroke-width="6"/><path d="M20 70h160q0 36-30 44H50q-30-8-30-44z" fill="url(#lW)"/><rect x="30" y="52" width="140" height="26" rx="12" fill="url(#lT)"/>`,
+ruler:`<rect x="12" y="50" width="176" height="42" rx="6" fill="url(#lY)"/><path d="${tk(16,50)}" stroke="#7a5200" stroke-width="2"/>`,
+tape:`<circle cx="70" cy="76" r="40" fill="url(#lO)"/><circle cx="70" cy="76" r="18" fill="#fff"/><rect x="100" y="90" width="86" height="14" fill="url(#lY)"/><path d="M110 90v8M124 90v8M138 90v8M152 90v8M166 90v8" stroke="#7a5200" stroke-width="2"/>`,
+scale:`<rect x="30" y="52" width="140" height="12" rx="6" fill="url(#lS)"/><rect x="38" y="64" width="124" height="62" rx="14" fill="url(#lL)"/><rect x="58" y="76" width="84" height="32" rx="6" fill="#123"/><text x="100" y="100" font-size="20" text-anchor="middle" fill="#6f6">٠٫٠</text>`,
+beaker:`<path d="M62 24h76l-8 96q-1 8-9 8H79q-8 0-9-8z" fill="#e8f7ff" stroke="#7bb" stroke-width="3"/><path d="M68 72h64l-3 48q-1 8-9 8H80q-8 0-9-8z" fill="url(#lT)"/><path d="M76 40h16M76 56h16M76 72h16M76 88h16" stroke="#58a" stroke-width="3"/>`
+};
+const sv=(k,c='')=>`<svg class="${c}" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="133" rx="62" ry="6" fill="#0002"/>${I[k]}</svg>`;
+/* الوحدات: [الاسم، الرمز، الخاصية، رسم المرجع، مرجع تقريبي، أداة، اسم الأداة، لماذا] */
+const U={
+mm:['المليمتر','مم','len','card','سمك بطاقة','ruler','مسطرة','وحدة صغيرة جدًا تناسب الأشياء الرقيقة'],
+cm:['السنتيمتر','سم','len','clip','طول مشبك ورق','ruler','مسطرة','وحدة صغيرة تناسب الأشياء الصغيرة نسبيًا، والسنتيمتر يساوي ١٠ مليمترات'],
+m:['المتر','م','len','door','ارتفاع باب','tape','شريط قياس','وحدة كبيرة تناسب الأطوال الكبيرة، والمتر يساوي ١٠٠ سنتيمتر'],
+km:['الكيلومتر','كم','len','road','المسافة بين مدرستين','car','عدّاد المسافة في السيارة','وحدة كبيرة جدًا تناسب المسافات الطويلة، والكيلومتر يساوي ١٠٠٠ متر'],
+mg:['المليجرام','مجم','mass','salt','كتلة حبة صغيرة من الملح','scale','ميزان حساس','وحدة دقيقة جدًا تناسب الأشياء الخفيفة جدًا'],
+g:['الجرام','جم','mass','apple','كتلة تفاحة','scale','ميزان','وحدة تناسب الأشياء الخفيفة، والجرام يساوي ١٠٠٠ مليجرام'],
+kg:['الكيلوجرام','كجم','mass','bag','كتلة حقيبة مدرسية','scale','ميزان أرضي','وحدة تناسب الأشياء الثقيلة، والكيلوجرام يساوي ١٠٠٠ جرام'],
+ml:['المليلتر','مل','cap','spoon','سعة ملعقة صغيرة','beaker','كأس مدرّج','وحدة صغيرة تناسب الكميات القليلة من السوائل'],
+l:['اللتر','ل','cap','bigbottle','سعة عبوة ماء كبيرة','beaker','وعاء مدرّج','وحدة كبيرة تناسب الكميات الكبيرة من السوائل، واللتر يساوي ١٠٠٠ مليلتر']};
+const UK={len:['mm','cm','m','km'],mass:['mg','g','kg'],cap:['ml','l']};
+const CN={len:'مستكشفة الطول',mass:'خبيرة الكتلة',cap:'مكتشفة السعة',det:'المحققة المترية',est:'التقدير البصري'};
+const CN2={len:'الطول',mass:'الكتلة',cap:'السعة'},CC={len:'#2f9bd9',mass:'#8a63d2',cap:'#17b8a6',det:'#e08a00',est:'#d9487a'},TI={len:'ruler',mass:'scale',cap:'beaker'};
+/* ٣٠ سؤالًا: [الخاصية، الرسم، النص، الوحدة الصحيحة] */
+const QS=[
+['len','card','سمك بطاقة بلاستيكية','mm'],['len','pencil','طول قلم رصاص','cm'],['len','brush','طول فرشاة أسنان','cm'],['len','door','ارتفاع باب الفصل','m'],['len','field','طول ملعب المدرسة','m'],['len','road','المسافة بين مدينتين','km'],['len','clip','طول مشبك ورق','cm'],['len','coin','سمك عملة معدنية','mm'],['len','car','طول سيارة','m'],['len','road','المسافة التي قطعتها سيارة في رحلة طويلة','km'],
+['mass','salt','كتلة حبة صغيرة من الملح','mg'],['mass','pill','كتلة قرص دواء صغير','mg'],['mass','apple','كتلة تفاحة','g'],['mass','choc','كتلة قطعة شوكولاتة','g'],['mass','bag','كتلة حقيبة مدرسية','kg'],['mass','sack','كتلة كيس أرز كبير','kg'],['mass','egg','كتلة بيضة','g'],['mass','melon','كتلة بطيخة','kg'],['mass','clip','كتلة مشبك ورق','g'],['mass','sesame','كتلة بذرة سمسم','mg'],
+['cap','spoon','سعة ملعقة صغيرة','ml'],['cap','perfume','سعة زجاجة عطر','ml'],['cap','dropper','سعة قطارة','ml'],['cap','juicebox','سعة علبة عصير صغيرة','ml'],['cap','cup','سعة كوب شاي','ml'],['cap','pitcher','سعة إبريق ماء','l'],['cap','tank','سعة خزان ماء','l'],['cap','bucket','سعة دلو','l'],['cap','bigbottle','سعة عبوة ماء كبيرة','l'],['cap','tub','سعة حوض الاستحمام','l']];
+/* المحققة المترية: [الرسم، الاسم، المطلوب، الخاصية، الوحدة] */
+const DET=[['jbottle','زجاجة عصير صغيرة','المطلوب: قياس كمية العصير داخل الزجاجة','cap','ml'],['bag','حقيبة مدرسية','المطلوب: قياس كتلة الحقيبة','mass','kg'],['door','باب الفصل','المطلوب: قياس ارتفاع الباب','len','m'],['pitcher','إبريق ماء','المطلوب: قياس كمية الماء التي يتسع لها الإبريق','cap','l'],['apple','تفاحة','المطلوب: قياس كتلة التفاحة','mass','g'],['pencil','قلم رصاص','المطلوب: قياس طول القلم','len','cm']];
+/* التقدير البصري: [الرسم، النص، [المقدار، الوحدة]×٢، رقم الصحيح، نوع المحاكاة، بيانات] */
+const EST=[
+['pencil','طول قلم رصاص تقريبًا',['١٥','cm'],['١٥','m'],0,{s:'len',t:'١٥ سم',n:15,st:1,L:5}],
+['bag','كتلة حقيبة مدرسية تقريبًا',['٣','g'],['٣','kg'],1,{s:'mass',t:'٣٫٠ كجم'}],
+['spoon','سعة ملعقة صغيرة تقريبًا',['٥','ml'],['٥','l'],0,{s:'cap',t:'٥ مل',f:.1,mx:'٥٠ مل'}],
+['door','ارتفاع باب تقريبًا',['٢','cm'],['٢','m'],1,{s:'len',t:'٢ م',n:2,st:.5,L:1}],
+['apple','كتلة تفاحة تقريبًا',['١٥٠','kg'],['١٥٠','g'],1,{s:'mass',t:'١٥٠ جم'}],
+['cup','سعة كوب شاي تقريبًا',['٢٥٠','l'],['٢٥٠','ml'],1,{s:'cap',t:'٢٥٠ مل',f:.5,mx:'٥٠٠ مل'}]];
+const S={name:'',snd:true,q:[],i:0,w:0,sw:0,res:{}};
+/* الصوت */
+let AC;
+function snd(t){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const q=t=='ok'?[[523,0],[659,.12],[784,.24],[1047,.36]]:t=='bad'?[[330,0],[262,.14]]:[[600,0]];q.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+d;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.16,T);g.gain.exponentialRampToValueAtTime(.001,T+.25);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+.3)})}catch(e){}}
+function tsnd(){S.snd=!S.snd;$('sb').textContent=S.snd?'صوت':'صامت';snd('t')}
+const FE=document.documentElement;
+async function tfs(){const d=document;try{if(d.fullscreenElement||d.webkitFullscreenElement){await (d.exitFullscreen||d.webkitExitFullscreen).call(d)}else if(FE.requestFullscreen||FE.webkitRequestFullscreen){await (FE.requestFullscreen||FE.webkitRequestFullscreen).call(FE)}else{document.body.classList.toggle('wide');$('fs').textContent=document.body.classList.contains('wide')?'رجوع':'ملء';}}catch(e){document.body.classList.toggle('wide');$('fs').textContent=document.body.classList.contains('wide')?'رجوع':'ملء';}}
+/* نجوم متحركة */
+function burst(){const P='50,5 61,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 39,38';for(let i=0;i<9;i++){const e=document.createElement('div'),a=i/9*6.28,r=90+Math.random()*90;e.className='st';e.style.cssText=`left:calc(50% - 23px);top:45%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;animation-delay:${i*30}ms`;e.innerHTML=`<svg viewBox="0 0 100 100"><polygon points="${P}" fill="${i%2?'#ffd24a':'#fff27a'}" stroke="#e0a000" stroke-width="4"/></svg>`;document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+function prog(i,n){$('rl').style.display=n?'block':'none';$('rf').style.width=n?(i/n*100)+'%':0}
+/* المشهد الافتتاحي */
+function intro(){prog(0,0);const it=['pencil','apple','bigbottle','ruler','scale'];
+M.innerHTML=`<svg class="mag" viewBox="0 0 450 150" aria-hidden="true">${it.map((k,i)=>`<g transform="translate(${i*88+4} 22) scale(.4)">${I[k]}</g>`).join('')}<g class="lens"><circle cx="48" cy="62" r="36" fill="#bfe9ff66" stroke="url(#lY)" stroke-width="8"/><path d="M34 46a22 22 0 0 1 20-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M74 90l32 34" stroke="url(#lL)" stroke-width="12" stroke-linecap="round"/></g></svg>
+<h1>عدسة القياس</h1><h2>لكل شيء مقياس</h2>
+<p class="lead">«من أصغر حبة إلى أطول طريق، لكل شيء وحدة قياس تناسبه. هل تستطيعين اكتشافها؟»</p>
+<input id="nm" maxlength="30" placeholder="اكتبي اسمك ليظهر على الشهادة" value="${esc(S.name)}"><br><button class="btn pulse" onclick="go()">ابدئي الاكتشاف</button>`}
+function go(){S.name=$('nm').value.trim();snd('t');lab('len')}
+/* مختبر الوحدات */
+let LC='len',LU='mm';
+function lab(c,u){snd('t');LC=c;LU=u||UK[c][0];const x=U[LU];prog(0,0);
+M.innerHTML=`<h2>مختبر اكتشاف الوحدات</h2><p class="note">اضغطي على أي وحدة لتري مقدارها وأداة قياسها.</p>
+<div class="tabs">${['len','mass','cap'].map(k=>`<button class="tb ${k==LC?'on':''}" style="--c:${CC[k]}" onclick="lab('${k}')">${CN2[k]}</button>`).join('')}</div>
+<div class="chips">${UK[LC].map(k=>`<button class="chip ${k==LU?'on':''}" onclick="lab('${LC}','${k}')">${U[k][0]} (${U[k][1]})</button>`).join('')}</div>
+<div class="panel"><div class="stage">${sv(x[3])}</div><div><h3>${x[0]} (${x[1]})</h3><p>تخيّلي مقداره: <b>${x[4]}</b></p><div class="tool">${sv(x[5],'sm')}<span>أداة القياس: ${x[6]}</span></div><p class="why">${x[7]}.</p></div></div>
+<button class="btn pulse" onclick="start()">ابدئي التحديات</button>`}
+/* تشغيل الجولة */
+function mk(c){let a;if(c=='det')a=DET.map(d=>({c,k:'det',d}));else if(c=='est')a=EST.map(d=>({c,k:'est',d}));else a=QS.filter(q=>q[0]==c).map(q=>({c,k:'u',d:q}));S.res[c]={ok:0,n:a.length};return sh(a)}
+function start(){S.res={};S.q=['len','mass','cap','det','est'].flatMap(mk);S.i=0;ask()}
+function retrain(c){S.q=mk(c);S.i=0;ask()}
+const hd=q=>`<div class="tag" style="background:${CC[q.c]}">${CN[q.c]} • السؤال ${A(S.i+1)} من ${A(S.q.length)}</div>`;
+const lock=()=>document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+function fb(h,c,nx){$('fb').innerHTML=`<div class="fb ${c}">${h}</div>`+(nx?`<button class="btn" onclick="nxt()">${S.i+1<S.q.length?'السؤال التالي':'عرض النتيجة'}</button>`:'')}
+function nxt(){snd('t');S.i++;ask()}
+function ask(){const q=S.q[S.i];if(!q)return fin();S.w=0;S.sw=0;prog(S.i,S.q.length);scrollTo(0,0);
+if(q.k=='u'){M.innerHTML=hd(q)+`<div class="stage">${sv(q.d[1])}</div><h3>ما الوحدة الأنسب لقياس: ${q.d[2]}؟</h3><div class="opts">${sh(UK[q.c]).map(k=>ub(k,'pickU')).join('')}</div><div id="fb"></div>`}
+else if(q.k=='det'){const d=q.d;M.innerHTML=hd(q)+`<div class="stage">${sv(d[0])}</div><div class="need">${d[2]}</div><p class="note">تذكّري: الشيء الواحد قد يكون له طول وكتلة وسعة!</p><h3 id="ht">أولًا: ما الخاصية المطلوب قياسها؟</h3><div class="opts" id="op">${sh(['len','mass','cap']).map(c=>`<button class="opt" data-k="${c}" onclick="pickP('${c}')">${sv(TI[c],'sm')}${CN2[c]}</button>`).join('')}</div><div id="fb"></div>`}
+else{const d=q.d;M.innerHTML=hd(q)+`<div class="stage">${sv(d[0])}</div><h3>${d[1]}:</h3><div class="opts">${sh([0,1]).map(i=>`<button class="opt" data-k="${i}" onclick="pickE(${i})">${d[2+i][0]} ${U[d[2+i][1]][1]}</button>`).join('')}</div><div id="fb"></div>`}}
+const ub=(k,f)=>`<button class="opt" data-k="${k}" onclick="${f}('${k}')">${U[k][0]} (${U[k][1]})</button>`;
+/* محرك المحاولة: فرصة أخرى + تلميح بصري، بلا خصم */
+function tp(k,okk,hint,onOk){const b=document.querySelector(`[data-k="${k}"]`);if(k==okk){b.classList.add('right');lock();snd('ok');onOk(0);return}
+S.w++;S.sw++;b.disabled=true;b.classList.add('no');snd('bad');
+if(S.sw>=2){document.querySelector(`[data-k="${okk}"]`).classList.add('right');lock();onOk(1)}else fb(hint(),'hint')}
+function done(m,r,x){if(!r){S.res[S.q[S.i].c].ok++;burst()}fb(m+(x||''),'good',1)}
+function hintG(ic,lab,wk,ck,cat){const bg=UK[cat].indexOf(wk)>UK[cat].indexOf(ck),u=U[wk];
+return `<div class="cmp"><figure>${sv(ic)}${lab}</figure><span class="vs">مقابل</span><figure>${sv(u[3])}${u[0]}: ${u[4]}</figure></div><p>تلميح: ${u[0]} يقارب ${u[4]}، و${lab} ${bg?'أصغر':'أكبر'} من ذلك بكثير. جرّبي وحدة ${bg?'أصغر':'أكبر'}. لا تقلقي، لم نخصم أي نقطة!</p>`}
+function pickU(k){const q=S.q[S.i],[c,ic,lab,ck]=q.d,n=U[ck][0];
+tp(k,ck,()=>hintG(ic,lab,k,ck,c),r=>done((r?`لا بأس! الوحدة الأنسب هي ${n}. `:'رائع! ')+`${n} مناسب لقياس ${lab}؛ لأنه ${U[ck][7]}.`,r))}
+function pickP(c){const q=S.q[S.i],d=q.d;
+tp(c,d[3],()=>`اقرئي المطلوب مرة أخرى: «${d[2].replace('المطلوب: ','')}». هل نسأل عن كم يمتد؟ أم كم يثقل؟ أم كم يتسع؟`,r=>{S.sw=0;$('ht').textContent='ثانيًا: ما الوحدة المناسبة؟';$('op').innerHTML=sh(UK[d[3]]).map(k=>ub(k,'pickD')).join('');fb((r?'الخاصية هي ':'أحسنتِ! الخاصية هي ')+CN2[d[3]]+'. الآن اختاري الوحدة.','good')})}
+function pickD(k){const d=S.q[S.i].d,n=U[d[4]][0];
+tp(k,d[4],()=>hintG(d[0],d[1],k,d[4],d[3]),r=>done((r?`لا بأس! الوحدة الأنسب هي ${n}. `:'ممتاز، أحسنتِ! ')+`${n} مناسب هنا؛ لأنه ${U[d[4]][7]}.`,r))}
+function pickE(i){const d=S.q[S.i].d,ck=d[2+d[4]][1];
+tp(i,d[4],()=>hintG(d[0],d[1],d[2+i][1],ck,U[ck][2]),r=>done((r?'لا بأس! ':'رائع! ')+`المقدار المناسب هو ${d[2+d[4]][0]} ${U[ck][1]}. شاهدي المحاكاة:`,r,sim(d)))}
+function sim(d){const s=d[5];let h='';
+if(s.s=='len'){let t='';for(let v=0;v<=s.n+1e-9;v+=s.st){const x=20+260*v/s.n,b=Math.abs(v%s.L)<1e-9;t+=`<path d="M${x} 102v${b?20:12}" stroke="#7a5200" stroke-width="2"/>`+(b?`<text x="${x}" y="144" font-size="13" text-anchor="middle" fill="#5a3b00">${A(v)}</text>`:'')}
+h=`<svg viewBox="0 0 300 156"><g transform="translate(75 0) scale(.75)">${I[d[0]]}</g><rect x="12" y="102" width="276" height="26" rx="5" fill="url(#lY)"/>${t}<path d="M20 94h260" stroke="#e33" stroke-width="3"/><text x="150" y="88" font-size="16" font-weight="700" text-anchor="middle" fill="#c22">${s.t}</text></svg>`}
+else if(s.s=='mass')h=`<svg viewBox="0 0 200 150"><g transform="translate(60 2) scale(.42)">${I[d[0]]}</g><rect x="30" y="58" width="140" height="12" rx="6" fill="url(#lS)"/><rect x="38" y="70" width="124" height="62" rx="14" fill="url(#lL)"/><rect x="56" y="82" width="88" height="34" rx="6" fill="#123"/><text x="100" y="106" font-size="19" font-weight="700" text-anchor="middle" fill="#6f6">${s.t}</text></svg>`;
+else{const H=100*s.f;h=`<svg viewBox="0 0 200 160"><path d="M60 14h80l-8 130q-1 8-9 8H77q-8 0-9-8z" fill="#e8f7ff" stroke="#7bb" stroke-width="3"/><path d="M${68+(100-H)*.02} ${150-H}h${64-(100-H)*.04}l-2 ${H-6}q-1 6-8 6H78q-7 0-8-6z" fill="url(#lT)"/><path d="M142 36h-14M142 62h-14M142 88h-14M142 114h-14" stroke="#58a" stroke-width="3"/><text x="150" y="40" font-size="13" fill="#235">${s.mx}</text><text x="150" y="146" font-size="13" fill="#235">٠</text><text x="100" y="${140-H/2}" font-size="15" font-weight="700" text-anchor="middle" fill="#064">${s.t}</text></svg>`}
+return `<div class="stage">${h}</div>`}
+/* النتيجة والشهادة */
+const md=(on,c,t)=>`<div class="md ${on?'on':''}"><svg viewBox="0 0 100 120"><path d="M28 0l22 44 22-44z" fill="${on?c:'#bbb'}" opacity=".7"/><circle cx="50" cy="78" r="36" fill="${on?c:'#cfd3dd'}" stroke="#fff" stroke-width="5"/><polygon transform="translate(26 54) scale(.48)" points="50,5 61,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 39,38" fill="#fff"/></svg><br>${t}</div>`;
+const pc=c=>{const r=S.res[c];return r?Math.round(r.ok/r.n*100):0};
+const lv=p=>p>=85?'متقنة':p>=60?'في طريق الإتقان':'تحتاج إلى تدريب';
+function stats(){let o=0,n=0;for(const c in S.res){o+=S.res[c].ok;n+=S.res[c].n}const all=n?Math.round(o/n*100):0,m={len:pc('len')>=70,mass:pc('mass')>=70,cap:pc('cap')>=70};return{all,m,exp:all>=75&&m.len&&m.mass&&m.cap}}
+const MD=[['len','#2f9bd9'],['mass','#8a63d2'],['cap','#17b8a6']];
+function fin(){prog(1,1);scrollTo(0,0);const s=stats(),nm=esc(S.name||'طالبتنا المتميزة');snd('ok');if(s.exp)burst();
+M.innerHTML=`<h2>نتيجتك يا ${nm}</h2><h1>${A(s.all)}٪</h1>
+<div class="meds">${MD.map(([c,col])=>md(s.m[c],col,CN[c])).join('')}${md(s.exp,'#f2b400','خبيرة القياس')}</div>
+<h3>مستوى الإتقان</h3>${['len','mass','cap','det','est'].map(c=>`<div class="mast"><b>${CN[c]}: ${lv(pc(c))} (${A(pc(c))}٪)</b><button class="btn alt" style="font-size:16px;padding:8px 18px" onclick="retrain('${c}')">إعادة التدريب</button><div class="bar"><i style="width:${pc(c)}%"></i></div></div>`).join('')}
+<div id="cert"><h2>شهادة إنجاز</h2><p>تُمنح الطالبة</p><div class="nm">${nm}</div><p>لإتمامها نشاط «عدسة القياس – لكل شيء مقياس» بمستوى إتقان ${A(s.all)}٪<br>${s.exp?'ونيلها وسام «خبيرة القياس»':'وهي في طريقها لنيل وسام «خبيرة القياس»'}</p><div class="meds">${MD.map(([c,col])=>md(s.m[c],col,CN[c])).join('')}${md(s.exp,'#f2b400','خبيرة القياس')}</div><p style="font-size:14px;margin:0">إعداد وتصميم المعلمة / جواهر السبيعي<br>الابتدائية التاسعة عشرة بالهفوف<br>جوهرة ماث</p></div>
+<button class="btn" onclick="printCert()">طباعة الشهادة</button><button class="btn alt" onclick="png()">حفظ الشهادة كصورة</button><button class="btn alt" onclick="start()">جولة جديدة بترتيب مختلف</button>`}
+function printCert(){if(!$('cert'))return;window.print()}
+function png(){const s=stats(),c=document.createElement('canvas');c.width=1400;c.height=990;const x=c.getContext('2d');x.direction='rtl';x.textAlign='center';
+x.fillStyle='#fff';x.fillRect(0,0,1400,990);x.strokeStyle='#ffd24a';x.lineWidth=18;x.strokeRect(24,24,1352,942);x.strokeStyle='#8a63d2';x.lineWidth=5;x.strokeRect(58,58,1284,874);
+const T=(t,y,f,col)=>{x.font=f+' "Geeza Pro",Tahoma,sans-serif';x.fillStyle=col;x.fillText(t,700,y)};
+T('شهادة إنجاز',170,'bold 96px','#8a63d2');T('تُمنح الطالبة',270,'46px','#1d2b5a');T(S.name||'طالبتنا المتميزة',370,'bold 84px','#2f9bd9');
+T('لإتمامها نشاط «عدسة القياس – لكل شيء مقياس»',460,'44px','#1d2b5a');T('بمستوى إتقان '+A(s.all)+'٪',525,'44px','#1d2b5a');
+const L=[...MD.map(([k,col])=>[CN[k],col,s.m[k]]),['خبيرة القياس','#f2b400',s.exp]];
+L.forEach(([t,col,on],i)=>{const cx=250+i*300;x.fillStyle=on?col:'#cfd3dd';x.beginPath();x.arc(cx,650,55,0,7);x.fill();x.lineWidth=6;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='bold 60px sans-serif';x.fillText('★',cx,672);x.fillStyle=on?'#1d2b5a':'#999';x.font='bold 30px "Geeza Pro",Tahoma,sans-serif';x.fillText(t,cx,740)});
+T('إعداد وتصميم المعلمة / جواهر السبيعي',830,'34px','#1d2b5a');T('الابتدائية التاسعة عشرة بالهفوف  •  جوهرة ماث',880,'30px','#1d2b5a');
+const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='شهادة-عدسة-القياس.png';document.body.appendChild(a);a.click();a.remove();const old=$('savePreview');if(old)old.remove();const box=document.createElement('div');box.id='savePreview';box.innerHTML='<p>إذا لم تُحفظ الصورة تلقائيًا، اضغطي مطولًا عليها لحفظها في الصور.</p>';const img=new Image();img.src=a.href;img.style.cssText='width:100%;max-width:760px;height:auto';box.appendChild(img);M.appendChild(box);box.scrollIntoView({block:'start'})}
+intro();
+</script>
+</body>
+</html>
