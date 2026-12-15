@@ -123,6 +123,7 @@ for(const [a,b,c] of [[18,1,19.99],[24,2,30],[15,3,20],[28,4,35],[20,5,25],[36,6
 for(const [a,b,c] of [[4,3,8],[5,7,2],[6,9,3],[8,2,4]]){add(6,'miss',1,E(`${X(a,b,c)} = ${AR(b)} × □ × ${AR(c)}`),AR(a),'خاصية الإبدال');add(6,'miss',1,E(`(${X(a,b)}) × ${AR(c)} = ${AR(a)} × (□ × ${AR(c)})`),AR(b),'خاصية التجميع')}
 for(const [a,b] of [[3,9],[4,7],[6,8],[5,9]]){add(1,'concept',1,'ما عاملا ناتج الضرب في '+E(`${X(a,b)} = ${AR(a*b)}`),`${AR(a)} و${AR(b)}`,'العددان اللذان نضربهما هما العاملان');add(1,'concept',1,'ما ناتج الضرب في '+E(`${X(a,b)} = ${AR(a*b)}`),AR(a*b),'ناتج الضرب هو حاصل ضرب العاملين')}
 B.forEach((q,i)=>q.id=i);
+for(let i=B.length-1;i>=0;i--){const q=B[i];if(q.l===7||q.l===8||q.o||!['direct','miss','dist','pat','mental','zero','word','arr','vcomp','err','concept'].includes(q.t))B.splice(i,1);}
 /* ===== التعليقات ===== */
 const C={ok:['عاجل! اكتشاف عبقرية رياضية داخل الفصل 🎉','الآلة الحاسبة تشعر بالغيرة 😅','جدول الضرب يصفق لك 👏','المعلمة تفكر تسلمك السبورة!','الأرقام تقف احترامًا لهذه الإجابة','المخرج يهمس: هذه لقطة الحلقة ⭐','الجمهور يقفز من الكراسي!','حتى الأصفار صفّقت لك 🎊','ضربة معلّمة! بل ضربة نجمة','إجابة بسرعة الصاروخ 🚀','خبر عاجل: ناتج الضرب يعلن استسلامه','الكاميرا لا تريد أن تفارقك 📸'],no:['نحتاج إعادة تصوير المشهد! 🎬','لحظة، المخرج يطلب محاولة ثانية!','حتى الآلة الحاسبة تحتاج تفكر شوي!','يبدو أن الأرقام قررت تلعب معنا الغميضة!','حاولي مرة أخرى!','لا بأس، حتى النجمات تتدرّب قبل العرض','الأصفار اختبأت منك هذه المرة 🙈','هذه بروفة… والإجابة القادمة هي العرض!','جدول الضرب يقول: نراك في الدور القادم 😉'],pk:['الأضواء تتجه نحو… نجمة الحلقة!','تصفيق حار للمتسابقة القادمة!','الجمهور يهتف باسمك! 🎶','جاء دورك على المسرح يا نجمة','المخرج يشير إليك: أنتِ في الكادر!','هل الأرقام جاهزة؟ لأنها تنتظرك!','دقات الطبول… ثلاثة، اثنان، واحد!','الكاميرا تبحث عن نجمة جديدة 🎥','استعدي، الأسئلة ترتجف خوفًا! 😄','كل النجمات هنا… فمن ستفوز اليوم؟']};
 let lastC=[];
@@ -144,19 +145,9 @@ const toast=t=>{const e=$('#ts');e.textContent=t;e.className='show';setTimeout((
 const ov=async(h,ms)=>{const e=$('#ov');e.innerHTML=h;e.hidden=0;if(ms){await sl(ms);e.hidden=1}};
 const md=h=>{$('#md').hidden=!h;if(h)$('#mb').innerHTML=h};
 /* ===== الفقرات ===== */
-const SG=[
-{k:'star',n:'من النجمة؟',e:'🎤',ch:'🤩',say:'أهلًا بنجمة الحلقة!',c:'#e91e8c',f:()=>1},
-{k:'mix',n:'مين لخبط الحساب؟',e:'🚨',ch:'🤡',say:'أنا حليتها… وأكيد صح! 😎',c:'#ff3b3b',f:q=>['err','two'].includes(q.t)},
-{k:'hid',n:'الرقم المختفي',e:'🕵️',ch:'🕵️',say:'أخفيت الرقم… هل تجدينه؟',c:'#00bcd4',f:q=>['miss','dist','vcomp'].includes(q.t)},
-{k:'fast',n:'قبل فوات الأوان',e:'⏱️',ch:'🐇',say:'الوقت يركض!',c:'#ff9800',tm:1,f:q=>['direct','mental','miss','tf','pat'].includes(q.t)&&q.d<3},
-{k:'luck',n:'الحظ المجنون',e:'🎰',ch:'🦄',say:'لنرَ ماذا سيفاجئنا الحظ!',c:'#7c4dff',f:()=>1},
-{k:'duel',n:'المواجهة',e:'🥊',ch:'🤼‍♀️',say:'من ستفوز بالجولة؟',c:'#f44336',f:q=>['direct','mental','cmp','pat','miss'].includes(q.t)&&q.d<3},
-{k:'buzz',n:'البازر الذهبي',e:'🔔',ch:'🦸‍♀️',say:'سؤال ذهبي: ٣ نقاط!',c:'#ffc83d',pts:3,f:()=>1},
-{k:'brain',n:'العقل الخارق',e:'🧠',ch:'🤖',say:'هل عقلك أسرع من الآلة؟',c:'#00e676',f:q=>['mental','pat','zero'].includes(q.t)},
-{k:'shop',n:'كم الحساب؟',e:'🛍️',ch:'🐻',say:'مرحبًا بكم في متجر الأرقام!',c:'#ff4081',f:q=>['word','op','ee','estw'].includes(q.t)},
-{k:'last',n:'المشهد الأخير',e:'🎬',ch:'🦸',say:'السؤال الختامي… ٣ نقاط!',c:'#ffd740',pts:3,f:q=>q.d>=2}];
+const SG=[{k:'star',n:'السؤال التالي',e:'🎤',ch:'🌟',say:'أجيبي عن السؤال',c:'#e91e8c',f:()=>1}];
 const LK=[{k:'x2',t:'مضاعفة النقاط ×٢ 💰'},{k:'time',t:'وقت إضافي +١٠ ثوانٍ ⏳'},{k:'bonus',t:'مكافأة +١ نقطة 🎁'},{k:'easy',t:'سؤال سهل! 🍀'}];
-const LN=['كل دروس الفصل','أنماط الضرب','خاصية التوزيع','تقدير نواتج الضرب','الضرب في عدد من رقم واحد','الضرب في عدد من رقمين','خصائص الضرب','استقصاء حل المسألة','خطة حل المسألة: رسم صورة'];
+const LN=['كل دروس الفصل','أنماط الضرب','خاصية التوزيع','تقدير نواتج الضرب','الضرب في عدد من رقم واحد','الضرب في عدد من رقمين','خصائص الضرب'];
 let LS=0,cur=null,tmr=null,left=0,pause=0,forced=null,busy=0,streak=0,thr=3+Math.floor(Math.random()*3);
 const nq=(s,easy)=>{const d=D();let p=B.filter(q=>!d.us.includes(q.id)&&(!LS||q.l==LS)),f=p.filter(s.f);if(easy){const e=(f.length?f:p).filter(q=>q.d==1);if(e.length)f=e}if(!f.length)f=p;return f.length?pk(f):null};
 const tmShow=()=>{$('#tm').textContent=AR(left);$('#tm').className=left<=5?'hot':''};
@@ -188,7 +179,7 @@ function duel(i){if(!cur||cur.done)return;cur.done=1;clearInterval(tmr);const n=
 function skip(){if(!cur)return;clearInterval(tmr);const d=D();d.us=d.us.filter(x=>x!=cur.q.id);d.pl=d.pl.filter(x=>!cur.who.includes(x));cur=null;$('#qc').innerHTML='';$('#bar').innerHTML='';$('#who').textContent='';$('#tm').textContent='';save();drw();toast('تم تجاوز السؤال')}
 $('#bar').onclick=e=>{const a=e.target.dataset.a;if(!a||!cur)return;({sh:reveal,ok:()=>fin(1),no:()=>fin(0),sk:skip,w0:()=>duel(0),w1:()=>duel(1)})[a]()};
 $('#qc').onclick=e=>{const b=e.target.closest('.op');if(!b||!cur||cur.done)return;const q=cur.q,ok=q.o[b.dataset.i]===q.a;document.querySelectorAll('.op').forEach(x=>{if(q.o[x.dataset.i]===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');if(cur.s.k=='duel'){reveal();return}fin(ok)};
-$('#nav').innerHTML=SG.map(s=>`<button data-s="${s.k}">${s.e} ${s.n}</button>`).join('')+'<button data-s="r" style="background:linear-gradient(135deg,#ffc83d,#e91e8c)">🎲 فقرة عشوائية</button>';
+$('#nav').innerHTML=SG.map(s=>`<button data-s="${s.k}">${s.e} ${s.n}</button>`).join('');
 $('#nav').onclick=e=>{const k=e.target.dataset.s;if(k)seg(k)};
 $('#les').innerHTML=LN.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('#les').onchange=e=>{LS=+e.target.value;drw()};
 /* ===== لوحة المعلمة ===== */
