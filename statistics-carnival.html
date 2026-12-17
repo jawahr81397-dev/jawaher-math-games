@@ -98,8 +98,9 @@ const PLAN=[['mode',14],['range',14],['mean',14],['median',14],['barq',28],['lin
 const BANK=[],seen=new Set();for(const[k,n]of PLAN){let c=0,tr=0;while(c<n&&tr<400){tr++;const q=G[k]();const key=q.q+(q.c||'');if(seen.has(key))continue;if(q.k=k,new Set(q.o).size<4)continue;seen.add(key);BANK.push(q);c++}}
 /*ENDGEN*/
 const $=s=>document.querySelector(s);
-const DEF=[];
+const DEF=["آلاء","أماني","جوري","دانية","دان","رنا","ريم","ريما","زينب","سنا","شهد غ","شهد م","صفا","فاطمة ص","فاطمة ع","كفاح","لطيفة أ","لطيفة ف","لينا","مريم","ملاك","ملكة","ميار","نورين","نوف"];
 let S={};try{S=JSON.parse(localStorage.getItem('sc27'))||{}}catch(e){}
+if(Array.isArray(S.names)&&!S.names.length)delete S.names;
 S=Object.assign({names:DEF,abs:[],done:[],pts:{},tix:{},used:[],cur:null,tm:20,mute:0,dbl:0,ex:0,rnd:1},S);
 const save=()=>{try{localStorage.setItem('sc27',JSON.stringify(S))}catch(e){}};
 let AC;const tone=(f,d=.12,t='sine',dl=0,v=.15)=>{if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d+.02)}catch(e){}};
