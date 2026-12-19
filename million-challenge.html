@@ -92,10 +92,9 @@ const PLAN=[[G5,5,[['ev',10],['wr',8],['wv',6],['op',8],['fn',6],['eq',12]]],[G6
 const BANK=[],seen=new Set();for(const[g,c,L]of PLAN)for(const[k,n]of L){let i=0,t=0;while(i<n&&t<500){t++;const q=g[k]();if(seen.has(q.q))continue;seen.add(q.q);q.c=c;q.k=k;BANK.push(q);i++}}
 /*ENDGEN*/
 const $=s=>document.querySelector(s);
-const ROSTER={"a": ["أسيل", "تالية", "جنات", "جود", "حسناء", "ديما", "رودينا", "زينب", "سارة", "علا", "غلا", "فاطمة", "قمر", "لطيفة", "مريم", "مها", "نورة", "هاجر", "وتين", "ياسمين"], "b": ["بسمة", "بنين", "جنان", "جنى", "جود", "جوري", "حنان", "ريم", "زهراء ج", "زهراء ع", "فاطمة", "فدية", "في", "لمار", "ليان", "مريم", "ميرا", "نجاة", "نضرة", "نورة"]};
-const mkC=k=>({names:[...ROSTER[k]],abs:[],done:[],pts:{},used:[],cards:[],resc:{}});
-let S={cls:null,tm:60,mute:0,mus:0,c:{a:mkC('a'),b:mkC('b')}};try{const o=JSON.parse(localStorage.getItem('mil28'));if(o)S=Object.assign(S,o)}catch(e){}
-const save=()=>{try{localStorage.setItem('mil28',JSON.stringify(S))}catch(e){}},C=()=>S.c[S.cls];
+const mkC=()=>({names:Array.from({length:20},(_,i)=>'طالبة '+AR(i+1)),abs:[],done:[],pts:{},used:[],cards:[],resc:{}});
+let S={cls:null,tm:60,mute:0,mus:0,c:{a:mkC(),b:mkC()}};try{const o=JSON.parse(localStorage.getItem('mil27'));if(o)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem('mil27',JSON.stringify(S))}catch(e){}},C=()=>S.c[S.cls];
 let AC;const tone=(f,d=.12,t='sine',dl=0,v=.14)=>{if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d+.02)}catch(e){}};
 const FX={tick:()=>tone(900,.04,'square',0,.07),beep:()=>tone(1400,.12,'square',0,.1),clap:()=>{for(let i=0;i<18;i++)tone(180+Math.random()*1000,.05,'sawtooth',i*.06,.05)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',i*.09)),open:()=>{for(let i=0;i<8;i++)tone(300+i*120,.08,'sawtooth',i*.05,.08)},gem:()=>[1047,1319,1568,2093,1568,2093,2637].forEach((f,i)=>tone(f,.15,'sine',i*.07)),sus:()=>[110,110,130,110].forEach((f,i)=>tone(f,.25,'sawtooth',i*.3,.07)),no:()=>{tone(260,.25,'sine');tone(200,.3,'sine',.2)}};
 let mi=0,mv;const NT=[261,329,392,523,392,329,293,349,440,587,440,349];
